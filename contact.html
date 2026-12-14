@@ -1,97 +1,178 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0a0a0a">
-  <script>/* Choisit l intro (1re visite) ou la transition d arrivée avant le 1er rendu */(function(){try{var d=document.documentElement,s=sessionStorage;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(s.getItem("bb-pt"))d.classList.add("pt-in");else if(!s.getItem("bb-seen"))d.classList.add("intro");}catch(e){}})();</script>
-  <title>Contact — Cheikh Ahmadou Fall</title>
-  <meta name="description" content="Contacter Cheikh Ahmadou Fall pour un projet UI/UX.">
-  <link rel="icon" href="assets/img/logo-icon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="preload" href="assets/fonts/KonnectExtraBold.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script>
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KVRB2FB4K0"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag("js", new Date());
-    gtag("config", "G-KVRB2FB4K0");
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact — Blackbuur · Designer UI/UX à Dakar</title>
+<meta name="description" content="Un projet en tête ? Écrivez à Cheikh Ahmadou Fall, designer UI/UX à Dakar.">
+<meta name="theme-color" content="#0a0a0a">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KVRB2FB4K0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-KVRB2FB4K0");
+</script>
+<link rel="icon" href="assets/img/logo-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script>
+<link rel="stylesheet" href="assets/css/base.css">
+<style>
+.reach{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,5vw,80px);align-items:start}
+.reach .rows{margin-top:28px}
+.srow{grid-template-columns:62px minmax(0,1fr) auto}
+.srow .t{min-width:0}
+.srow .t span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow .t b{display:block;font-size:clamp(20px,1.8vw,26px)}
+.srow .t span{display:block;margin-top:2px}
+.copy{flex:0 0 auto;height:34px;padding:0 12px;border-radius:999px;background:var(--soft);font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:background .3s}
+.copy:hover{background:var(--y)}
+.copy.done{background:var(--ink);color:var(--y)}
+.where{display:flex;align-items:center;gap:12px;margin-top:30px;font-size:15px;color:var(--ink-2)}
+.where .live{width:8px;height:8px;border-radius:50%;background:#28c840;box-shadow:0 0 0 0 rgba(40,200,64,.5);animation:live 2s infinite}
+@keyframes live{70%{box-shadow:0 0 0 10px rgba(40,200,64,0)}100%{box-shadow:0 0 0 0 rgba(40,200,64,0)}}
+/* formulaire */
+.form{position:relative;border-radius:var(--radius);background:var(--soft);padding:clamp(24px,3.4vw,44px);overflow:hidden}
+.form h2{font-size:clamp(28px,2.6vw,38px);letter-spacing:-.035em;font-weight:600}
+.form .sub{margin-top:8px;color:var(--muted)}
+.types{border:0;margin-top:28px}
+.types legend{font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:12px}
+.types .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick span{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;border-radius:16px;background:#fff;border:1.5px solid transparent;font-size:14px;font-weight:500;cursor:pointer;transition:border-color .3s,transform .4s var(--ease),box-shadow .4s}
+.pick span iconify-icon{font-size:22px}
+.pick:hover span{transform:translateY(-2px)}
+.pick input:checked+span{border-color:var(--ink);box-shadow:0 10px 24px -14px rgba(0,0,0,.4)}
+.pick input:checked+span iconify-icon{color:var(--gold)}
+.pick input:focus-visible+span{outline:2px solid var(--y);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.field{position:relative;display:block;margin-top:10px}
+.row2 .field{margin-top:0}
+.field input,.field textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid transparent;border-radius:16px;padding:26px 16px 10px;outline:none;resize:vertical;transition:border-color .3s}
+.field textarea{min-height:150px}
+.field span{position:absolute;left:17px;top:18px;font-size:15px;color:var(--muted);pointer-events:none;transition:transform .3s var(--ease),font-size .3s,color .3s;transform-origin:left}
+.field input:focus,.field textarea:focus{border-color:var(--ink)}
+.field input:focus+span,.field input:not(:placeholder-shown)+span,.field textarea:focus+span,.field textarea:not(:placeholder-shown)+span{transform:translateY(-10px);font-size:12px;color:var(--ink-2)}
+.field.err input,.field.err textarea{border-color:#e5484d;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.send{margin-top:18px}
+.send.loading .arr svg{animation:spin 1s linear infinite}
+/* message de retour */
+.done-msg{position:absolute;inset:0;z-index:3;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.done-msg.on{opacity:1;visibility:visible}
+.done-msg svg.lion{width:96px;height:auto;animation:pop .8s var(--ease)}
+@keyframes pop{0%{transform:scale(.4) rotate(-20deg);opacity:0}100%{transform:none;opacity:1}}
+.done-msg h3{margin-top:24px;font-size:30px;letter-spacing:-.03em;font-weight:600}
+.done-msg p{margin-top:10px;color:var(--ink-2);max-width:360px;line-height:1.5}
+.done-msg .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:24px}
+@media (max-width:900px){
+  .reach{grid-template-columns:1fr}
+  .types .opts{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){.row2{grid-template-columns:1fr}.srow{grid-template-columns:54px minmax(0,1fr) auto}}
+</style>
+<link rel="stylesheet" href="assets/css/dock.css">
 </head>
-<body data-page="contact">
-  <main>
-    <section class="page-hero">
-      <div class="container">
-        <p class="page-hero__crumb reveal"><a href="index.html">Accueil</a> <iconify-icon icon="ph:caret-right"></iconify-icon> Contact</p>
-        <h1 class="page-hero__title reveal" style="--d:.06s">Créons quelque<br>chose d'<span>unique.</span></h1>
-        <p class="page-hero__lead reveal" style="--d:.12s">Un projet en tête ou juste envie de dire bonjour&nbsp;? Choisissez votre canal préféré ou écrivez-moi directement.</p>
+<body data-page="contact.html" data-nofoot>
+<main>
+  <section class="ph">
+    <div class="crumb rv"><a href="index.html">Accueil</a><svg><use href="#caret"/></svg>Contact</div>
+    <h1 class="ph-title rv" style="--d:.06s">Créons quelque chose <em>d'unique.</em></h1>
+    <p class="lead rv" style="--d:.12s">Un projet en tête ou juste envie de dire bonjour&nbsp;? Choisissez votre canal préféré ou écrivez-moi directement.</p>
+    <div class="ph-lion"><svg data-lion></svg></div>
+    <span class="ph-num" aria-hidden="true">04</span>
+  </section>
+
+  <div class="wrap">
+    <section class="sec reach" style="padding-bottom:clamp(90px,12vw,140px)">
+      <div>
+        <div class="rv"><span class="eyebrow"><i class="dot"></i>Me joindre</span><h2 class="h2">Le canal qui vous <em>convient</em></h2></div>
+        <div class="rows rv" id="rows"></div>
+        <p class="where rv"><i class="live"></i>Dakar, Sénégal · <b data-clock>--:--</b></p>
       </div>
-      <span class="page-hero__num">05</span>
-    </section>
 
-    <section class="section section--tight">
-      <div class="container reach">
-        <!-- Colonne gauche : statut + canaux (chacun ouvre une modale) -->
-        <div class="reach__side">
-          <div class="methods">
-            <button class="method reveal" style="--d:.05s" data-sheet="email">
-              <iconify-icon class="method__icon" icon="ph:envelope-simple"></iconify-icon>
-              <span class="method__text"><small>Email</small><strong>cheikhfalldigital@gmail.com</strong></span>
-              <iconify-icon class="method__arrow" icon="ph:arrow-up-right"></iconify-icon>
-            </button>
-            <button class="method reveal" style="--d:.1s" data-sheet="whatsapp">
-              <iconify-icon class="method__icon" icon="ph:whatsapp-logo"></iconify-icon>
-              <span class="method__text"><small>WhatsApp</small><strong>+221 77 623 13 14</strong></span>
-              <iconify-icon class="method__arrow" icon="ph:arrow-up-right"></iconify-icon>
-            </button>
-            <button class="method reveal" style="--d:.15s" data-sheet="linkedin">
-              <iconify-icon class="method__icon" icon="ph:linkedin-logo"></iconify-icon>
-              <span class="method__text"><small>LinkedIn</small><strong>Cheikh Ahmadou Fall</strong></span>
-              <iconify-icon class="method__arrow" icon="ph:arrow-up-right"></iconify-icon>
-            </button>
-            <button class="method reveal" style="--d:.2s" data-sheet="behance">
-              <iconify-icon class="method__icon" icon="ph:behance-logo"></iconify-icon>
-              <span class="method__text"><small>Behance</small><strong>ahmaduhfaal</strong></span>
-              <iconify-icon class="method__arrow" icon="ph:arrow-up-right"></iconify-icon>
-            </button>
-          </div>
-
-          <p class="reach__loc reveal"><iconify-icon icon="ph:map-pin"></iconify-icon> Dakar, Sénégal · <time id="dakarTime">--:--</time></p>
-        </div>
-
-        <!-- Formulaire -->
-        <form class="form brief reveal" id="contactForm" style="--d:.1s" novalidate>
-          <div class="brief__head">
-            <h2>Parlez-moi de votre projet</h2>
-            <p class="muted">Trois infos et c'est parti.</p>
-          </div>
-
-          <fieldset class="brief__types">
-            <legend>Type de projet</legend>
+      <form class="form rv" id="form" novalidate style="--d:.08s">
+        <h2>Parlez-moi de votre projet</h2>
+        <p class="sub">Trois infos et c'est parti.</p>
+        <fieldset class="types">
+          <legend>Type de projet</legend>
+          <div class="opts">
             <label class="pick"><input type="radio" name="type" value="Application mobile" checked><span><iconify-icon icon="ph:device-mobile"></iconify-icon>App mobile</span></label>
             <label class="pick"><input type="radio" name="type" value="Site web"><span><iconify-icon icon="ph:browsers"></iconify-icon>Site web</span></label>
             <label class="pick"><input type="radio" name="type" value="Design system"><span><iconify-icon icon="ph:squares-four"></iconify-icon>Design system</span></label>
             <label class="pick"><input type="radio" name="type" value="Autre"><span><iconify-icon icon="ph:sparkle"></iconify-icon>Autre</span></label>
-          </fieldset>
-
-          <div class="form__row">
-            <label class="field"><input type="text" name="name" placeholder=" " required><span>Nom complet</span></label>
-            <label class="field"><input type="email" name="email" placeholder=" " required><span>Email</span></label>
           </div>
-          <label class="field"><textarea name="message" rows="5" placeholder=" " required></textarea><span>Votre message</span></label>
-
-          <!-- Champ piège anti-spam : invisible pour les humains -->
-          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button type="submit" class="btn btn--primary brief__send">Envoyer le message <iconify-icon icon="ph:paper-plane-tilt"></iconify-icon></button>
-        </form>
-      </div>
+        </fieldset>
+        <div class="row2" style="margin-top:20px">
+          <label class="field"><input type="text" name="name" placeholder=" " required autocomplete="name"><span>Nom complet</span></label>
+          <label class="field"><input type="email" name="email" placeholder=" " required autocomplete="email"><span>Email</span></label>
+        </div>
+        <label class="field"><textarea name="message" rows="5" placeholder=" " required></textarea><span>Votre message</span></label>
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="btn btn-dark send">Envoyer le message <span class="arr"><svg><use href="#arrow"/></svg></span></button>
+        <div class="done-msg" id="done" aria-live="polite"></div>
+      </form>
     </section>
-  </main>
-  <script src="assets/js/main.js"></script>
+  </div>
+</main>
+<script src="assets/js/base.js"></script>
+<script>
+  const EMAIL = 'cheikhfalldigital@gmail.com', PHONE = '+221 77 623 13 14';
+  const ROWS = [
+    ['ph:envelope-simple-fill', 'Email', EMAIL, `mailto:${EMAIL}`, EMAIL],
+    ['ph:whatsapp-logo-fill', 'WhatsApp', PHONE, 'https://wa.me/221776231314', PHONE],
+    ['ph:linkedin-logo-fill', 'LinkedIn', 'Cheikh Ahmadou Fall', 'https://www.linkedin.com/in/cheikh-ahmadou-fall-5411661b9/'],
+    ['ph:behance-logo-fill', 'Behance', 'ahmaduhfaal', 'https://www.behance.net/ahmaduhfaal'],
+    ['ph:instagram-logo-fill', 'Instagram', '@ahmaduh__faal', 'https://www.instagram.com/ahmaduh__faal/'],
+  ];
+  $('#rows').innerHTML = ROWS.map(([ic, t, s, href, copy]) => `
+    <a class="srow" href="${href}"${href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>
+      <span class="sico"><span class="blob"></span><span class="glass"><iconify-icon icon="${ic}"></iconify-icon></span></span>
+      <span class="t"><b>${t}</b><span>${s}</span></span>
+      ${copy ? `<button type="button" class="copy" data-copy="${copy}">Copier</button>` : '<span class="go"><svg><use href="#arrow-ur"/></svg></span>'}
+    </a>`).join('');
+  $$('.copy').forEach(b => b.addEventListener('click', async e => {
+    e.preventDefault(); e.stopPropagation();
+    try { await navigator.clipboard.writeText(b.dataset.copy); } catch (_) {}
+    b.textContent = 'Copié'; b.classList.add('done');
+    setTimeout(() => { b.textContent = 'Copier'; b.classList.remove('done'); }, 1800);
+  }));
+
+  // envoi par email via FormSubmit (même service que le site actuel)
+  const form = $('#form'), done = $('#done'), btn = $('.send', form);
+  const show = html => { done.innerHTML = html; done.classList.add('on'); enhance(done); };
+  done.addEventListener('click', e => { if (e.target.closest('[data-back]')) done.classList.remove('on'); });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    let ok = true;
+    $$('.field', form).forEach(f => { const i = $('input,textarea', f); f.classList.remove('err'); if (!i.checkValidity()) { void f.offsetWidth; f.classList.add('err'); ok = false; } });
+    if (!ok) return;
+    const d = new FormData(form);
+    if (d.get('_honey')) return;
+    const subject = `${d.get('type')} — ${d.get('name')}`;
+    const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${d.get('message')}\n\n${d.get('name')} · ${d.get('email')}`)}`;
+    const first = String(d.get('name')).trim().split(' ')[0].replace(/[<>&"]/g, '');
+    btn.classList.add('loading'); btn.disabled = true;
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ Nom: d.get('name'), Email: d.get('email'), 'Type de projet': d.get('type'), Message: d.get('message'),
+          _subject: `Portfolio · ${subject}`, _replyto: d.get('email'), _template: 'table', _captcha: 'false' }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || res.status);
+      form.reset();
+      show(`${lionSvg()}<h3>Merci ${first} !</h3><p>Votre message est bien envoyé. Je reviens vers vous très vite, directement par email.</p><div class="acts"><button type="button" class="btn btn-plain" data-back>Parfait</button></div>`);
+    } catch (err) {
+      console.error('Envoi du formulaire :', err);
+      show(`${lionSvg()}<h3>Oups, l'envoi a échoué</h3><p>Le message n'a pas pu partir. Envoyez-le depuis votre messagerie : tout est déjà pré-rempli.</p><div class="acts"><a class="btn btn-dark" href="${mailto}">Envoyer par email <span class="arr"><svg><use href="#arrow"/></svg></span></a><button type="button" class="btn btn-plain" data-back>Réessayer</button></div>`);
+    } finally { btn.classList.remove('loading'); btn.disabled = false; }
+  });
+  enhance();
+</script>
+<script src="assets/js/dock.js"></script>
 </body>
 </html>

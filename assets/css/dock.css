@@ -1,0 +1,55 @@
+/* ═════════ Blackbuur v3 · navigation mobile (≤ 900px) ═════════
+   En haut : deux cercles flottants (logo, menu). En bas : une barre de 5 cercles. */
+.dock{display:none}
+
+@media (max-width:900px){
+  :root{--dock:calc(92px + max(12px,env(safe-area-inset-bottom)));
+    --gutter:max(clamp(16px,3.2vw,44px),env(safe-area-inset-left),env(safe-area-inset-right))}
+  body{padding-bottom:var(--dock)}
+
+  /* ── barre du bas ── */
+  .dock{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));z-index:44;display:flex;gap:clamp(6px,2.4vw,14px);padding:8px;border-radius:34px;
+    background:rgba(255,255,255,.72);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 1px rgba(0,0,0,.05),0 18px 40px -14px rgba(0,0,0,.35);
+    transform:translateX(-50%);transition:transform .5s var(--ease),opacity .3s}
+  .dock a{display:block;width:54px;text-align:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation;outline:0}
+  .dock .c{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(12,13,13,.07);color:var(--ink);transition:transform .35s var(--ease),background .25s}
+  .dock .c iconify-icon{font-size:23px;width:23px;height:23px}
+  .dock .t{display:block;height:18px;padding-top:4px;font-size:11px;line-height:14px;font-weight:500;letter-spacing:-.01em;color:var(--ink-2);white-space:nowrap;overflow:hidden;transition:height .4s var(--ease),padding .4s var(--ease),opacity .25s}
+  .dock a:active .c{transform:scale(.88)}
+  .dock a.on .c{background:var(--y);box-shadow:0 8px 18px -8px rgba(224,138,0,.75)}
+  .dock a.on .t{color:var(--ink);font-weight:600}
+  .dock a:focus-visible .c{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+  /* en descendant, la barre se réduit aux cercles */
+  .dock.mini .t{height:0;padding-top:0;opacity:0}
+  /* clavier ouvert : la barre laisse la place au formulaire */
+  .dock.off{transform:translate(-50%,160%);opacity:0;pointer-events:none}
+
+  /* ── cercles du haut ── */
+  .top,.top.scrolled{background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
+  .top::before{content:"";position:absolute;inset:0 0 -14px;z-index:-1;opacity:0;transition:opacity .4s;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    -webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}
+  .top.scrolled::before{opacity:1}
+  .top .nav,.top.scrolled .nav,.menu .mtop{height:76px}
+  .top .brand,.top .menu-btn,.top.scrolled .menu-btn,.menu .brand,.menu .menu-btn{pointer-events:auto;width:50px;height:50px;padding:0;gap:0;border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0;transition:transform .35s var(--ease)}
+  .top .brand,.top .menu-btn,.top.scrolled .menu-btn{background:rgba(255,255,255,.78);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 1px rgba(0,0,0,.05),0 10px 24px -12px rgba(0,0,0,.3)}
+  .top .brand svg,.menu .brand svg{height:31px}
+  .top .menu-btn svg{width:21px;height:21px}
+  .top .brand:active,.menu-btn:active{transform:scale(.9)}
+  .menu .menu-btn{background:rgba(255,255,255,.12)}
+  .menu .menu-btn::before{content:"";width:18px;height:18px;background:currentColor;
+    clip-path:polygon(8% 0,50% 42%,92% 0,100% 8%,58% 50%,100% 92%,92% 100%,50% 58%,8% 100%,0 92%,42% 50%,0 8%)}
+  .menu{clip-path:circle(0 at calc(100% - var(--gutter) - 25px) 38px)}
+  .menu.open{clip-path:circle(150% at calc(100% - var(--gutter) - 25px) 38px)}
+
+  /* d'une page à l'autre, le cercle jaune glisse jusqu'à sa nouvelle place */
+  .dock{view-transition-name:dock}
+  .dock a.on .c{view-transition-name:dock-on}
+}
+@media (max-width:360px){.dock{gap:4px;padding:6px}.dock a,.dock .c{width:50px}.dock .c{height:50px}}
+@media (max-width:900px) and (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-group(dock-on){animation-duration:.45s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
+}

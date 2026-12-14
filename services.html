@@ -1,95 +1,104 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0a0a0a">
-  <script>/* Choisit l intro (1re visite) ou la transition d arrivée avant le 1er rendu */(function(){try{var d=document.documentElement,s=sessionStorage;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(s.getItem("bb-pt"))d.classList.add("pt-in");else if(!s.getItem("bb-seen"))d.classList.add("intro");}catch(e){}})();</script>
-  <title>Services — Cheikh Ahmadou Fall</title>
-  <meta name="description" content="Services de design UI/UX, web, mobile, design system et prototypage.">
-  <link rel="icon" href="assets/img/logo-icon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="preload" href="assets/fonts/KonnectExtraBold.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script>
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KVRB2FB4K0"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag("js", new Date());
-    gtag("config", "G-KVRB2FB4K0");
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Services — Blackbuur · Designer UI/UX à Dakar</title>
+<meta name="description" content="UI/UX design, web design, applications mobiles, design system, prototypage et audit UX.">
+<meta name="theme-color" content="#0a0a0a">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KVRB2FB4K0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-KVRB2FB4K0");
+</script>
+<link rel="icon" href="assets/img/logo-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script>
+<link rel="stylesheet" href="assets/css/base.css">
+<style>
+/* liste des services : une ligne s'ouvre au survol */
+.svc-list{margin-top:56px;border-top:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:70px minmax(0,1.1fr) minmax(0,1fr) 120px;gap:28px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line);position:relative;isolation:isolate}
+.svc::before{content:"";position:absolute;inset:0 calc(var(--gutter) * -1);z-index:-1;background:var(--soft);transform:scaleY(0);transform-origin:bottom;transition:transform .7s var(--ease)}
+.svc:hover::before{transform:scaleY(1);transform-origin:top}
+.svc .n{font-size:14px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.svc h3{font-size:clamp(28px,3.4vw,50px);letter-spacing:-.04em;font-weight:600;line-height:1;transition:transform .6s var(--ease)}
+.svc:hover h3{transform:translateX(10px)}
+.svc p{font-size:16px;line-height:1.55;color:var(--ink-2)}
+.svc .chips{margin-top:14px}
+.svc .ic{justify-self:end}
+.svc .ic{--c1:var(--a);--c2:var(--b)}
+.svc:hover .ic{transform:perspective(600px) rotateX(0) rotateY(0) translateY(-4px)}
+.svc:hover .ic .blob{transform:rotate(26deg) translate(4px,-2px)}
+/* façon de collaborer */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
+.how .card{min-height:250px}
+.how .card .big{font-size:clamp(46px,5vw,72px);font-weight:600;letter-spacing:-.05em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.how .card h3{margin-top:auto}
+@media (max-width:900px){
+  .svc{grid-template-columns:44px 1fr;gap:10px 16px;padding:26px 0}
+  .svc .txt{grid-column:2}
+  .svc .ic{display:none}
+  .how{grid-template-columns:1fr}
+}
+</style>
+<link rel="stylesheet" href="assets/css/dock.css">
 </head>
-<body data-page="services">
-  <main>
-    <section class="page-hero">
-      <div class="container">
-        <p class="page-hero__crumb reveal"><a href="index.html">Accueil</a> <iconify-icon icon="ph:caret-right"></iconify-icon> Services</p>
-        <h1 class="page-hero__title reveal" style="--d:.06s">Concevoir.<br>Prototyper. <span>Simplifier.</span></h1>
-        <p class="page-hero__lead reveal" style="--d:.12s">Du parcours utilisateur au prototype interactif, des solutions digitales pensées pour vos objectifs.</p>
+<body data-page="services.html" data-cta="Vous avez un produit<br><em>à concevoir&nbsp;?</em>">
+<main>
+  <section class="ph">
+    <div class="crumb rv"><a href="index.html">Accueil</a><svg><use href="#caret"/></svg>Services</div>
+    <h1 class="ph-title rv" style="--d:.06s">Concevoir. Prototyper. <em>Simplifier.</em></h1>
+    <p class="lead rv" style="--d:.12s">Du parcours utilisateur au prototype interactif, des solutions digitales pensées pour vos objectifs.</p>
+    <div class="ph-lion"><svg data-lion></svg></div>
+    <span class="ph-num" aria-hidden="true">02</span>
+  </section>
+
+  <div class="wrap">
+    <section class="sec">
+      <div class="sec-head">
+        <div class="rv"><span class="eyebrow"><i class="dot"></i>Ce que je fais</span><h2 class="h2">Six façons de vous <em>aider</em></h2></div>
+        <p class="rv">Un accompagnement complet ou une mission ciblée, selon l'avancement de votre produit.</p>
       </div>
-      <span class="page-hero__num">02</span>
+      <div class="svc-list" id="svcList"></div>
     </section>
 
-    <section class="section section--tight">
-      <div class="container services-grid services-grid--3">
-        <article class="service reveal">
-          <span class="service__num">01</span>
-          <span class="service__icon"><iconify-icon icon="ph:cursor-click"></iconify-icon></span>
-          <h3>UI/UX Design</h3>
-          <p>Interfaces intuitives et parcours fluides, pensés à partir des besoins réels de vos utilisateurs.</p>
-          <div class="chips"><span>Recherche</span><span>Parcours</span><span>UI</span></div>
-        </article>
-        <article class="service reveal" style="--d:.08s">
-          <span class="service__num">02</span>
-          <span class="service__icon"><iconify-icon icon="ph:browsers"></iconify-icon></span>
-          <h3>Web Design</h3>
-          <p>Sites vitrines, plateformes et landing pages modernes, responsives et orientés conversion.</p>
-          <div class="chips"><span>Site vitrine</span><span>Plateforme</span><span>Landing</span></div>
-        </article>
-        <article class="service reveal" style="--d:.16s">
-          <span class="service__num">03</span>
-          <span class="service__icon"><iconify-icon icon="ph:device-mobile"></iconify-icon></span>
-          <h3>App Mobile</h3>
-          <p>Applications iOS &amp; Android, de la wireframe aux écrans finaux prêts pour le développement.</p>
-          <div class="chips"><span>iOS</span><span>Android</span><span>Wireframes</span></div>
-        </article>
-        <article class="service reveal">
-          <span class="service__num">04</span>
-          <span class="service__icon"><iconify-icon icon="ph:squares-four"></iconify-icon></span>
-          <h3>Design System</h3>
-          <p>Composants, couleurs et typographies cohérents pour faire grandir votre produit sans dette visuelle.</p>
-          <div class="chips"><span>Composants</span><span>Tokens</span><span>Guidelines</span></div>
-        </article>
-        <article class="service reveal" style="--d:.08s">
-          <span class="service__num">05</span>
-          <span class="service__icon"><iconify-icon icon="ph:play-circle"></iconify-icon></span>
-          <h3>Prototypage</h3>
-          <p>Prototypes Figma interactifs pour tester, présenter et valider avant d'écrire une ligne de code.</p>
-          <div class="chips"><span>Figma</span><span>Tests</span><span>Démo</span></div>
-        </article>
-        <article class="service reveal" style="--d:.16s">
-          <span class="service__num">06</span>
-          <span class="service__icon"><iconify-icon icon="ph:magnifying-glass"></iconify-icon></span>
-          <h3>Recherche &amp; audit UX</h3>
-          <p>Interviews, analyse de l'existant et audit ergonomique pour savoir quoi améliorer en priorité.</p>
-          <div class="chips"><span>Interviews</span><span>Audit UX</span><span>Benchmark</span></div>
-        </article>
+    <section class="sec">
+      <div class="sec-head">
+        <div class="rv"><span class="eyebrow"><i class="dot"></i>Collaborer</span><h2 class="h2">Comment on <em>travaille</em></h2></div>
       </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="cta reveal">
-          <h2>Vous avez un produit à concevoir&nbsp;?</h2>
-          <a href="contact.html" class="btn">Démarrer un projet <iconify-icon icon="ph:arrow-right"></iconify-icon></a>
-        </div>
+      <div class="how">
+        <article class="card rv"><span class="big">01</span><h3>Un premier échange</h3><p>On parle de votre produit, de vos utilisateurs et de vos objectifs, sans engagement.</p></article>
+        <article class="card rv" style="--d:.08s"><span class="big">02</span><h3>Une proposition claire</h3><p>Les étapes, les livrables et le planning, adaptés à votre besoin.</p></article>
+        <article class="card rv" style="--d:.16s"><span class="big">03</span><h3>Un suivi régulier</h3><p>Des points d'étape et un prototype à tester à chaque phase importante.</p></article>
       </div>
+      <div class="rv" style="margin-top:36px"><a class="btn btn-line" href="process.html">Voir le process complet <span class="arr"><svg><use href="#arrow"/></svg></span></a></div>
     </section>
-  </main>
-  <script src="assets/js/main.js"></script>
+  </div>
+</main>
+<script src="assets/js/base.js"></script>
+<script>
+  const SVC = [
+    ['ph:cursor-click-fill', 'UI/UX Design', 'Interfaces intuitives et parcours fluides, pensés à partir des besoins réels de vos utilisateurs.', ['Recherche', 'Parcours', 'UI'], '#ffe27a', '#ffb31a'],
+    ['ph:browsers-fill', 'Web Design', 'Sites vitrines, plateformes et landing pages modernes, responsives et orientés conversion.', ['Site vitrine', 'Plateforme', 'Landing'], '#ffd75a', '#ff9f1a'],
+    ['ph:device-mobile-fill', 'App Mobile', 'Applications iOS & Android, de la wireframe aux écrans finaux prêts pour le développement.', ['iOS', 'Android', 'Wireframes'], '#ffc61a', '#f2800f'],
+    ['ph:squares-four-fill', 'Design System', 'Composants, couleurs et typographies cohérents pour faire grandir votre produit sans dette visuelle.', ['Composants', 'Tokens', 'Guidelines'], '#ffe9a0', '#ffc61a'],
+    ['ph:play-fill', 'Prototypage', "Prototypes Figma interactifs pour tester, présenter et valider avant d'écrire une ligne de code.", ['Figma', 'Tests', 'Démo'], '#ffd75a', '#e86a10'],
+    ['ph:magnifying-glass-fill', 'Recherche & audit UX', "Interviews, analyse de l'existant et audit ergonomique pour savoir quoi améliorer en priorité.", ['Interviews', 'Audit UX', 'Benchmark'], '#fff1a8', '#ffae1a'],
+  ];
+  $('#svcList').innerHTML = SVC.map(([ic, t, p, chips, a, b], i) => `
+    <article class="svc rv" style="--a:${a};--b:${b}">
+      <span class="n">${String(i + 1).padStart(2, '0')}</span>
+      <h3>${t}</h3>
+      <div class="txt"><p>${p}</p><div class="chips">${chips.map(c => `<span>${c}</span>`).join('')}</div></div>
+      <span class="ic"><span class="blob"></span><span class="glass"><iconify-icon icon="${ic}"></iconify-icon></span></span>
+    </article>`).join('');
+  enhance();
+</script>
+<script src="assets/js/dock.js"></script>
 </body>
 </html>
