@@ -14,12 +14,12 @@
   gtag("js", new Date());
   gtag("config", "G-KVRB2FB4K0");
 </script>
-<link rel="icon" href="assets/img/logo-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/logo-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script>
 <link rel="expect" href="#pret" blocking="render">
-<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/base.css">
 <style>
 /* arrivée depuis la liste : le visuel cliqué devient la couverture */
 @view-transition{navigation:auto}
@@ -93,22 +93,23 @@
 }
 @media (max-width:560px){.method{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="assets/css/dock.css">
+<link rel="stylesheet" href="/assets/css/dock.css">
 </head>
-<body data-page="projets.html">
+<body data-page="/projets">
 <main id="case"></main>
-<script src="assets/js/data.js"></script>
+<script src="/assets/js/data.js"></script>
 <script>
   // rendu avant base.js : l'en-tête, le pied de page et les lions s'ajoutent ensuite
-  const q = new URLSearchParams(location.search), slug = q.get('p');
+  const q = new URLSearchParams(location.search), slug = location.pathname.split('/')[2] || q.get('p');
+  if (q.get('p') && location.pathname.split('/')[2]) { q.delete('p'); history.replaceState(history.state, '', location.pathname + (q.size ? '?' + q : '')); }
   const p = PROJECTS.find(x => x.slug === slug && (!x.hidden || q.get('k') === x.key));
   const root = document.getElementById('case');
   const ICONS = ['ph:sparkle-fill', 'ph:lightning-fill', 'ph:check-circle-fill', 'ph:star-fill'];
   const GRADS = [['#ffe27a', '#ffb31a'], ['#ffd75a', '#ff9f1a'], ['#ffc61a', '#e86a10'], ['#ffe9a0', '#ffc61a']];
   if (!p) {
-    root.innerHTML = `<section class="ph"><div class="crumb"><a href="index.html">Accueil</a><svg><use href="#caret"/></svg><a href="projets.html">Projets</a></div>
+    root.innerHTML = `<section class="ph"><div class="crumb"><a href="/accueil">Accueil</a><svg><use href="#caret"/></svg><a href="/projets">Projets</a></div>
       <h1 class="ph-title">Projet <em>introuvable.</em></h1><p class="lead">Ce projet n'existe pas ou a changé d'adresse.</p>
-      <div class="ctas"><a class="btn btn-dark" href="projets.html">Voir tous les projets <span class="arr"><svg><use href="#arrow"/></svg></span></a></div>
+      <div class="ctas"><a class="btn btn-dark" href="/projets">Voir tous les projets <span class="arr"><svg><use href="#arrow"/></svg></span></a></div>
       <div class="ph-lion"><svg data-lion></svg></div></section>`;
   } else {
     const c = p.case, i = LISTED.indexOf(p), next = LISTED[(i + 1) % LISTED.length];
@@ -118,7 +119,7 @@
     const kick = t => `<span class="kick"><b>${String(++n).padStart(2, '0')}</b>${t}</span>`;
     root.innerHTML = `
       <section class="ph" style="padding-bottom:clamp(100px,12vw,150px)">
-        <div class="crumb rv"><a href="index.html">Accueil</a><svg><use href="#caret"/></svg><a href="projets.html">Projets</a><svg><use href="#caret"/></svg>${p.name}</div>
+        <div class="crumb rv"><a href="/accueil">Accueil</a><svg><use href="#caret"/></svg><a href="/projets">Projets</a><svg><use href="#caret"/></svg>${p.name}</div>
         <div class="tags rv" style="--d:.04s"><span><iconify-icon icon="${p.type === 'Mobile' ? 'ph:device-mobile' : 'ph:monitor'}"></iconify-icon>${p.type}</span><span>${p.desc}</span>${c && c.status ? `<span class="st"><iconify-icon icon="ph:hourglass-medium"></iconify-icon>${c.status}</span>` : ''}</div>
         <h1 class="ph-title rv" style="--d:.08s">${p.name}<em>.</em></h1>
         ${c ? `<p class="lead rv" style="--d:.12s">${c.tagline}</p>` : ''}
@@ -176,7 +177,7 @@
       </div>`;
   }
 </script>
-<script src="assets/js/base.js"></script>
+<script src="/assets/js/base.js"></script>
 <script>
   if (p) {
     $('[data-proto]').addEventListener('click', () => openProto(p));
@@ -195,7 +196,7 @@
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
   }
 </script>
-<script src="assets/js/dock.js"></script>
+<script src="/assets/js/dock.js"></script>
 <i id="pret" hidden></i>
 </body>
 </html>

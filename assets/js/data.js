@@ -2,11 +2,11 @@
 const Y = "#ffc61a", K = "#0a0a0a", D1 = "#161616", D2 = "#1d1d1d";
 
 const PROJECTS = [
-  { name: "MuridPro", type: "Mobile", desc: "Accompagnement spirituel", wide: true, img: "assets/img/muridpro.jpg",
+  { name: "MuridPro", type: "Mobile", desc: "Accompagnement spirituel", wide: true, img: "/assets/img/muridpro.jpg",
     url: "https://www.figma.com/proto/R1UovdnSla519lwIdwfO3e/Murid-pro-V4?node-id=1782-10949&viewport=639%2C300%2C0.12&t=2VgUJ8ey9BNZoPcZ-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=1782%3A10949&page-id=0%3A1" },
-  { name: "Domtrust", type: "Mobile", desc: "Aide ménagère", img: "assets/img/domtrust.webp",
+  { name: "Domtrust", type: "Mobile", desc: "Aide ménagère", img: "/assets/img/domtrust.webp",
     url: "https://www.figma.com/proto/zTXUbU0cSBhNrevVGUsg6M/Maquette-UI?node-id=186-4307&viewport=750%2C487%2C0.43&t=M7ssMc5fImnTqHtf-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=76%3A3&page-id=8%3A4486" },
-  { name: "SenDon", type: "Mobile", desc: "Don de sang · CNTS", img: "assets/img/sendon.jpg",
+  { name: "SenDon", type: "Mobile", desc: "Don de sang · CNTS", img: "/assets/img/sendon.jpg",
     url: "https://www.figma.com/proto/yjgTqAqKJzrRcJX3rggype/SenDon?node-id=202-2230&viewport=138%2C438%2C0.09&t=nFpfcZ7NGf7VqjEJ-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=201%3A1239&show-proto-sidebar=1&page-id=0%3A1" },
   { name: "The Booker Hotels", type: "Web", desc: "Réservation d'hôtels", wide: true, tone: D1, ac: Y,
     url: "https://www.figma.com/proto/fnKU4v23NoWQueM89710WM/Bookers-hotels?node-id=298-4011&t=jipBfZqCRMwEX1zf-1&scaling=scale-down&content-scaling=fixed&page-id=298%3A1546&starting-point-node-id=298%3A4011" },
@@ -29,7 +29,7 @@ const PROJECTS = [
 ];
 
 /* =========================================================
-   Études de cas (page projet.html?p=slug)
+   Études de cas (page /projets/slug)
    Source : explications de Cheikh projet par projet, + Notion pour Domtrust.
    Un projet sans entrée ici affiche une page courte : présentation + prototype.
    Champs : tagline, status (optionnel), context, problem[], solution[[titre, texte]],
@@ -385,10 +385,10 @@ const slugify = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().re
 PROJECTS.forEach(p => { p.slug = slugify(p.name); p.case = CASES[p.name] || null; });
 const RATIO = {"muridpro":"1600/800","domtrust":"3000/2250","sendon":"1800/1200","the-booker-hotels":"1312/824","diass-industries":"1312/824","cpps":"692/432","the-bookers-app":"586/1358"};
 PROJECTS.forEach(p => {
-  p.shot = p.img || `assets/img/proto/${p.slug}.jpg`;
+  p.shot = p.img || `/assets/img/proto/${p.slug}.jpg`;
   p.ar = RATIO[p.slug] || '656/412';
 });
 // couleur de scène de chaque projet, reprise de son interface
 const COLORS = {"muridpro":"#0d2b1d","domtrust":"#e8e8e8","sendon":"#eceae4","the-booker-hotels":"#f58220","the-bookers-app":"#0d2b1d","sunu-events":"#ffc61a","smart-park":"#54c47f","onn":"#2f3fa8","batinov":"#3f7fb8","diass-industries":"#e0592a","cpps":"#0f5a3a","landing-page-nt":"#6a5be0"};
 const LISTED = PROJECTS.filter(p => !p.hidden);
-const projectUrl = p => `projet.html?p=${p.slug}${p.hidden ? `&k=${p.key}` : ""}`;
+const projectUrl = p => `/projets/${p.slug}${p.hidden ? `?k=${p.key}` : ""}`;

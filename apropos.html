@@ -6,6 +6,7 @@
 <title>À propos — Blackbuur · Designer UI/UX à Dakar</title>
 <meta name="description" content="Cheikh Ahmadou Fall (Blackbuur), designer UI/UX basé à Dakar : parcours, méthode et outils.">
 <meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackbuur.pro/apropos">
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KVRB2FB4K0"></script>
 <script>
@@ -14,11 +15,11 @@
   gtag("js", new Date());
   gtag("config", "G-KVRB2FB4K0");
 </script>
-<link rel="icon" href="assets/img/logo-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/logo-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script>
-<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/base.css">
 <style>
 /* portrait + présentation */
 .intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,6vw,96px);align-items:start}
@@ -52,12 +53,12 @@
   .values .card{min-height:220px}
 }
 </style>
-<link rel="stylesheet" href="assets/css/dock.css">
+<link rel="stylesheet" href="/assets/css/dock.css">
 </head>
-<body data-page="apropos.html">
+<body data-page="/apropos">
 <main>
   <section class="ph">
-    <div class="crumb rv"><a href="index.html">Accueil</a><svg><use href="#caret"/></svg>À propos</div>
+    <div class="crumb rv"><a href="/accueil">Accueil</a><svg><use href="#caret"/></svg>À propos</div>
     <h1 class="ph-title rv" style="--d:.06s">Des interfaces pensées pour <em>l'usage.</em></h1>
     <p class="lead rv" style="--d:.12s">Designer UI/UX basé à Dakar. Je conçois des produits numériques simples, utiles et agréables à utiliser.</p>
     <div class="ph-lion"><svg data-lion></svg></div>
@@ -67,7 +68,7 @@
   <div class="wrap">
     <section class="sec intro">
       <div class="photo rv" id="photo">
-        <img src="assets/img/about.jpg" alt="Cheikh Ahmadou Fall assis, tablette sur les genoux" loading="lazy">
+        <img src="/assets/img/about.jpg" alt="Cheikh Ahmadou Fall assis, tablette sur les genoux" loading="lazy">
         <span class="tag"><svg data-lion></svg>Basé à Dakar, Sénégal</span>
       </div>
       <div class="txt">
@@ -89,8 +90,8 @@
           <div class="facts"><div><b>12</b><small>Projets UX/UI</small></div><div><b>2+</b><small>Ans d'expérience</small></div><div><b>Web</b><small>&amp; mobile</small></div></div>
         </div>
         <div class="rv" style="margin-top:44px;display:flex;gap:12px;flex-wrap:wrap">
-          <a class="btn btn-dark" href="projets.html">Voir mes projets <span class="arr"><svg><use href="#arrow"/></svg></span></a>
-          <a class="btn btn-plain" href="process.html">Mon process</a>
+          <a class="btn btn-dark" href="/projets">Voir mes projets <span class="arr"><svg><use href="#arrow"/></svg></span></a>
+          <a class="btn btn-plain" href="/process">Mon process</a>
         </div>
       </div>
     </section>
@@ -122,7 +123,7 @@
     </section>
   </div>
 </main>
-<script src="assets/js/base.js"></script>
+<script src="/assets/js/base.js"></script>
 <script>
   // le portrait se dézoome doucement pendant qu'on lit
   const photo = $('#photo');
@@ -131,6 +132,6 @@
     photo.style.setProperty('--k', Math.min(1, Math.max(0, 1 - r.top / innerHeight)).toFixed(3));
   }, { passive: true });
 </script>
-<script src="assets/js/dock.js"></script>
+<script src="/assets/js/dock.js"></script>
 </body>
 </html>

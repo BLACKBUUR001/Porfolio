@@ -31,13 +31,13 @@
   window.lionSvg = lionSvg;
 
   /* ───────── en-tête, menu, pied de page ───────── */
-  const PAGES = [['projets.html', 'Projets'], ['apropos.html', 'À propos'], ['process.html', 'Process'], ['services.html', 'Services'], ['contact.html', 'Contact']];
+  const PAGES = [['/projets', 'Projets'], ['/apropos', 'À propos'], ['/process', 'Process'], ['/services', 'Services'], ['/contact', 'Contact']];
   const here = document.body.dataset.page || '';
   const links = PAGES.map(([h, t]) => `<a href="${h}"${h === here ? ' class="on" aria-current="page"' : ''}>${t}</a>`).join('');
   document.body.insertAdjacentHTML('afterbegin', `
     <header class="top" id="top">
       <div class="nav">
-        <a class="brand" href="index.html" aria-label="Blackbuur, accueil">${lionSvg()}</a>
+        <a class="brand" href="/accueil" aria-label="Blackbuur, accueil">${lionSvg()}</a>
         <nav class="links">${links}</nav>
         <div class="nav-right">
           <div class="pill-glass time"><span class="k">Dakar</span><b id="clock">--:--</b><i class="sep"></i><b id="date"></b></div>
@@ -46,8 +46,8 @@
       </div>
     </header>
     <div class="menu" id="menu" aria-hidden="true">
-      <div class="mtop"><a class="brand" href="index.html" aria-label="Blackbuur, accueil">${lionSvg()}</a><button class="pill-glass menu-btn close" id="closeMenu">FERMER</button></div>
-      <nav><a href="index.html">Accueil</a>${links}</nav>
+      <div class="mtop"><a class="brand" href="/accueil" aria-label="Blackbuur, accueil">${lionSvg()}</a><button class="pill-glass menu-btn close" id="closeMenu">FERMER</button></div>
+      <nav><a href="/accueil">Accueil</a>${links}</nav>
     </div>`);
   const main = $('main');
   if (main && !document.body.hasAttribute('data-nofoot')) main.insertAdjacentHTML('beforeend', `
@@ -55,7 +55,7 @@
       <section class="cta rv">
         <h2>${document.body.dataset.cta || 'Un projet en tête&nbsp;?<br><em>Parlons-en.</em>'}</h2>
         <p>Décrivez votre besoin, je vous réponds rapidement.</p>
-        <a class="btn btn-dark" href="contact.html">Démarrer un projet <span class="arr"><svg><use href="#arrow"/></svg></span></a>
+        <a class="btn btn-dark" href="/contact">Démarrer un projet <span class="arr"><svg><use href="#arrow"/></svg></span></a>
       </section>
       <footer><span>© 2026 Blackbuur · Cheikh Ahmadou Fall</span><nav>${PAGES.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</nav></footer>
     </div>`);

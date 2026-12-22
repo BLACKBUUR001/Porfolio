@@ -221,7 +221,7 @@ function start() {
   const pin = new T.Group(), head = new T.Group(); scene.add(pin); pin.add(head); head.rotation.order = 'YXZ';
   { const drop = mesh(new T.LatheGeometry([[0, 0], [.16, .3], [.62, 1.15], [.86, 1.7], [.92, 2.1], [.82, 2.52], [.55, 2.85], [.2, 3], [0, 3.02]].map(p => new T.Vector2(...p)), 40), Y); head.add(drop);
     const face = new T.Mesh(new T.CircleGeometry(.72, 48), new T.MeshBasicMaterial({ color: '#fff', toneMapped: false })); at(face, 0, 2.08, .95); head.add(face);
-    const img = new Image(); img.onload = () => { const k = document.createElement('canvas'); k.width = k.height = 512; const x = k.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 512, 512); const h = 370, w = h * 268.46 / 361.68; x.drawImage(img, 256 - w / 2, 71, w, h); const t = new T.CanvasTexture(k); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; face.material.map = t; face.material.needsUpdate = true; }; img.src = 'assets/img/logo-icon.svg'; }
+    const img = new Image(); img.onload = () => { const k = document.createElement('canvas'); k.width = k.height = 512; const x = k.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 512, 512); const h = 370, w = h * 268.46 / 361.68; x.drawImage(img, 256 - w / 2, 71, w, h); const t = new T.CanvasTexture(k); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; face.material.map = t; face.material.needsUpdate = true; }; img.src = '/assets/img/logo-icon.svg'; }
 
   /* ── lumière et caméra ── */
   { // ciel doux : éclaire les creux et se reflète sur l'eau

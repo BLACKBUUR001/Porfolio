@@ -6,6 +6,7 @@
 <title>Projets — Blackbuur · Designer UI/UX à Dakar</title>
 <meta name="description" content="Applications mobiles et plateformes web conçues par Cheikh Ahmadou Fall, de la recherche au prototype interactif.">
 <meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://blackbuur.pro/projets">
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KVRB2FB4K0"></script>
 <script>
@@ -14,11 +15,11 @@
   gtag("js", new Date());
   gtag("config", "G-KVRB2FB4K0");
 </script>
-<link rel="icon" href="assets/img/logo-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/logo-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script>
-<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/base.css">
 <style>
 /* filtres */
 .bar{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:10px}
@@ -81,12 +82,12 @@
 @media (max-width:640px){.grid{row-gap:40px}.pc,.pc.s3{--w:12!important;--h:76vw;--cta:62px}.pc h2,.pc.s3 h2{font-size:27px}.phone .shot{width:50%;margin-left:-25%}}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
-<link rel="stylesheet" href="assets/css/dock.css">
+<link rel="stylesheet" href="/assets/css/dock.css">
 </head>
-<body data-page="projets.html">
+<body data-page="/projets">
 <main>
   <section class="ph">
-    <div class="crumb rv"><a href="index.html">Accueil</a><svg><use href="#caret"/></svg>Projets</div>
+    <div class="crumb rv"><a href="/accueil">Accueil</a><svg><use href="#caret"/></svg>Projets</div>
     <h1 class="ph-title rv" style="--d:.06s">Des produits pensés pour <em>l'usage.</em></h1>
     <p class="lead rv" style="--d:.12s">Applications mobiles et plateformes web, de la recherche au prototype interactif. Chaque projet a son étude de cas.</p>
     <div class="ph-lion"><svg data-lion></svg></div>
@@ -108,8 +109,8 @@
     </section>
   </div>
 </main>
-<script src="assets/js/data.js"></script>
-<script src="assets/js/base.js"></script>
+<script src="/assets/js/data.js"></script>
+<script src="/assets/js/base.js"></script>
 <script>
   const grid = $('#grid'), tabs = $$('#tabs button'), pill = $('#pill');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -174,11 +175,11 @@
     if (!e.viewTransition) return mark(null);
     e.viewTransition.ready.catch(() => {});
     const from = window.navigation && navigation.activation && navigation.activation.from;
-    const slug = from && new URL(from.url).searchParams.get('p');
+    const slug = from && new URL(from.url).pathname.split('/')[2];
     if (slug) { const c = $(`.pc[data-slug="${CSS.escape(slug)}"]`, grid); if (c) c.classList.remove('wait'); mark(slug); }
     e.viewTransition.finished.finally(() => mark(null)).catch(() => {});
   });
 </script>
-<script src="assets/js/dock.js"></script>
+<script src="/assets/js/dock.js"></script>
 </body>
 </html>

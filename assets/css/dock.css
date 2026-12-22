@@ -20,8 +20,12 @@
   .dock a.on .c{background:var(--y);box-shadow:0 8px 18px -8px rgba(224,138,0,.75)}
   .dock a.on .t{color:var(--ink);font-weight:600}
   .dock a:focus-visible .c{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
-  /* en descendant, la barre se réduit aux cercles */
+  /* en descendant, la barre se réduit aux cercles et les cercles du haut s'effacent */
+  .dock{transform-origin:50% 100%}
+  .dock.mini{transform:translateX(-50%) scale(.84)}
   .dock.mini .t{height:0;padding-top:0;opacity:0}
+  .top{transition:transform .5s var(--ease)}
+  .top.away:not(:focus-within){transform:translateY(-120%)}
   /* clavier ouvert : la barre laisse la place au formulaire */
   .dock.off{transform:translate(-50%,160%);opacity:0;pointer-events:none}
 
@@ -52,4 +56,24 @@
   @view-transition{navigation:auto}
   ::view-transition-group(dock-on){animation-duration:.45s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
   ::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
+}
+
+/* ═════════ Rythme mobile, commun à toutes les pages ═════════ */
+@media (max-width:640px){
+  .ph{padding:26px var(--gutter) 38px}
+  .ph-title{margin-top:16px;font-size:clamp(36px,11vw,48px);line-height:1}
+  .ph .lead{margin-top:16px;font-size:16px;line-height:1.5}
+  .ph .ctas{margin-top:24px;gap:10px}
+  .sec{padding-top:72px}
+  .sec-head{gap:14px}
+  .cta{padding:88px 0 64px}
+  .cta p{margin:18px auto 26px;font-size:16px}
+  .stats{margin-top:40px;row-gap:32px}
+  .numbers{padding:36px 26px}
+  .card{padding:24px}
+  .menu nav{margin-top:4vh}
+  .menu nav a{padding:9px 0;font-size:clamp(36px,11vw,46px);color:rgba(255,255,255,.92)}
+  footer{flex-direction:column;gap:6px;padding:22px 0 26px}
+  footer nav{gap:0 20px}
+  footer nav a{padding:12px 0}
 }

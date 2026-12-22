@@ -1,0 +1,12 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/projet", "has": [{ "type": "query", "key": "p", "value": "(?<slug>[a-z0-9-]+)" }], "destination": "/projets/:slug", "permanent": false },
+    { "source": "/projet", "missing": [{ "type": "query", "key": "p" }], "destination": "/projets", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/accueil", "destination": "/" },
+    { "source": "/projets/:slug", "destination": "/projet" }
+  ]
+}
