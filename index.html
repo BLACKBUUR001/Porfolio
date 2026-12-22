@@ -323,30 +323,6 @@ section{position:relative}
 .rail a.on{opacity:1}
 .rail a.on i{width:30px}
 
-/* ───────── PROJETS (études de cas épinglées) ───────── */
-.work-intro{padding:150px 0 40px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
-.work-intro .h2{max-width:720px}
-.all-work{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:60px 0 0}
-.all-work p{font-size:clamp(22px,2.2vw,32px);font-weight:600;letter-spacing:-.03em}
-.work-intro p{max-width:360px;color:var(--ink-2);font-size:16px;line-height:1.55}
-.case{--p:0;position:relative;height:230vh;background:var(--bg);color:var(--fg)}
-.case .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:center;gap:5vw;padding:0 var(--gutter)}
-.case .num{font-size:13px;font-weight:600;letter-spacing:.12em;opacity:.55;font-variant-numeric:tabular-nums}
-.case h3{font-size:clamp(44px,6vw,92px);letter-spacing:-.055em;line-height:.92;font-weight:600;margin:18px 0 14px}
-.case .cat{font-size:15px;font-weight:500;opacity:.6}
-.case p{margin-top:22px;font-size:17px;line-height:1.58;opacity:.75;max-width:440px}
-.case .media{position:relative;justify-self:center;width:min(100%,calc(70svh * var(--ar)),860px);perspective:1400px}
-.case .vcard{position:relative;border-radius:clamp(16px,1.8vw,24px);overflow:hidden;will-change:transform;background:var(--soft);
-  transform:translate3d(0,calc((1 - var(--e,0)) * 16vh),0) rotateX(calc((1 - var(--e,0)) * 22deg)) scale(calc(.78 + var(--e,0) * .22));
-  box-shadow:0 60px 120px -50px var(--shadow,rgba(0,0,0,.45)),0 0 0 1px rgba(0,0,0,.04)}
-.case .vcard img{display:block;width:100%;height:auto;aspect-ratio:var(--ar)}
-.case .vcard::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(0,0,0,.07);pointer-events:none}
-.case .halo{position:absolute;inset:-12%;border-radius:50%;filter:blur(60px);opacity:calc(var(--e,0) * .55);background:var(--halo);z-index:-1}
-.case .copyc>*{opacity:clamp(0,calc((var(--p) - .12) * 6),1);transform:translate3d(0,calc((1 - clamp(0,calc((var(--p) - .12) * 6),1)) * 26px),0)}
-.case .copyc .btn{margin-top:30px}
-.case .progress{position:absolute;left:var(--gutter);right:var(--gutter);bottom:28px;height:2px;background:color-mix(in srgb,currentColor 12%,transparent);border-radius:2px;overflow:hidden}
-.case .progress i{position:absolute;inset:0;background:currentColor;transform-origin:left;transform:scaleX(var(--p));opacity:.6}
-
 /* ───────── SERVICES (icônes en verre) ───────── */
 .services{padding:150px 0 40px}
 .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:56px}
@@ -441,11 +417,6 @@ footer a:hover{color:var(--ink)}
   .board{width:min(100%,54svh)}
   .note{font-size:11px;padding:8px 10px}
   .persona{display:none}
-  .case .stick{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:22px;padding:84px var(--gutter) calc(var(--dock) + 12px)}
-  .case .progress{bottom:var(--dock)}
-  .case .media{order:-1;width:min(100%,calc(40svh * var(--ar)))}
-  .case h3{font-size:44px;margin:10px 0 8px}
-  .case p{font-size:15px;margin-top:12px}
   .svc-grid{grid-template-columns:1fr 1fr}
   .stats{grid-template-columns:1fr 1fr;row-gap:44px}
   .srow{grid-template-columns:54px 110px 1fr 44px;padding:20px 6px}
@@ -472,7 +443,6 @@ footer a:hover{color:var(--ink)}
   .note small{display:none}
   .sx-assets li .fi{display:none}
   .sx-assets li{min-width:0}
-  .case .chips span:nth-child(n+3){display:none}
 }
 /* téléphones peu hauts : tout tient au-dessus de la barre */
 @media (max-width:560px) and (max-height:740px){
@@ -485,18 +455,13 @@ footer a:hover{color:var(--ink)}
   .ch .year{font-size:38px;margin:6px 0 8px}
   .ch h2{font-size:23px}
   .ch p{font-size:14px}
-  .case .stick{gap:14px}
-  .case .media{width:min(100%,calc(26svh * var(--ar)))}
-  .case h3{font-size:34px}
-  .case .chips{display:none}
-  .case p{font-size:14px}
-  .case .copyc .btn{margin-top:18px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
   .hero.loading .stage{filter:none;opacity:1;transform:none}
 }
 </style>
+<link rel="stylesheet" href="assets/css/board.css">
 <link rel="stylesheet" href="assets/css/dock.css">
 </head>
 <body>
@@ -703,15 +668,50 @@ footer a:hover{color:var(--ink)}
     <div class="ghost" aria-hidden="true">05</div>
   </section>
 
-  <!-- ═════════ PROJETS ═════════ -->
-  <div class="wrap" id="work">
-    <section class="work-intro">
-      <div class="rv"><span class="eyebrow"><i class="dot"></i>Projets</span><h2 class="h2">Projets récents</h2></div>
-      <p class="rv">Applications mobiles et plateformes web, de la recherche au prototype interactif.</p>
-    </section>
-  </div>
-  <div id="cases"></div>
-  <div class="wrap"><div class="all-work rv"><p>12 projets au total, mobiles et web.</p><a class="btn btn-dark" href="projets.html">Voir tous les projets <span class="arr"><svg><use href="#arrow"/></svg></span></a></div></div>
+  <!-- ═════════ PROJETS : le plan de travail (assets/css/board.css, assets/js/board.js) ═════════ -->
+  <section class="pj" id="work" data-at="start" aria-labelledby="pjTitle">
+    <div class="pj-stick">
+      <div class="pj-view"><div class="pj-world"></div></div>
+      <div class="pj-strip">
+        <div class="pj-panels">
+          <div class="pj-panel on">
+            <h2 class="pj-ttl" id="pjTitle"><span>Projets récents</span></h2>
+            <div class="pj-side pj-fade"><p>Applications mobiles et plateformes web, de la recherche au prototype interactif.</p></div>
+          </div>
+          <article class="pj-panel">
+            <div><h3 class="pj-ttl"><span>MuridPro</span></h3>
+              <dl class="pj-facts pj-fade"><div><dt>Plateforme</dt><dd>Application mobile</dd></div><div><dt>Domaine</dt><dd>Accompagnement spirituel</dd></div></dl></div>
+            <div class="pj-side pj-fade"><p>Une application qui accompagne chaque utilisateur dans son cheminement spirituel, au quotidien : xassidas, Coran, duas, tasbih et Qibla au même endroit.</p>
+              <a class="btn btn-stage" href="projet.html?p=muridpro">Voir l'étude de cas <span class="arr"><svg><use href="#arrow-ur"/></svg></span></a></div>
+          </article>
+          <article class="pj-panel">
+            <div><h3 class="pj-ttl"><span>Domtrust</span></h3>
+              <dl class="pj-facts pj-fade"><div><dt>Plateforme</dt><dd>Application mobile</dd></div><div><dt>Domaine</dt><dd>Aide ménagère</dd></div><div><dt>Statut</dt><dd>En cours</dd></div></dl></div>
+            <div class="pj-side pj-fade"><p>Aider les foyers sénégalais à trouver facilement une aide ménagère de confiance, grâce à un système de matching selon le besoin.</p>
+              <a class="btn btn-stage" href="projet.html?p=domtrust">Voir l'étude de cas <span class="arr"><svg><use href="#arrow-ur"/></svg></span></a></div>
+          </article>
+          <article class="pj-panel">
+            <div><h3 class="pj-ttl"><span>SenDon</span></h3>
+              <dl class="pj-facts pj-fade"><div><dt>Plateforme</dt><dd>Application mobile</dd></div><div><dt>Domaine</dt><dd>Don de sang, CNTS</dd></div></dl></div>
+            <div class="pj-side pj-fade"><p>Donner son sang plus facilement, et être récompensé pour son engagement : campagnes de collecte, réservation de créneau et groupe sanguin.</p>
+              <a class="btn btn-stage" href="projet.html?p=sendon">Voir l'étude de cas <span class="arr"><svg><use href="#arrow-ur"/></svg></span></a></div>
+          </article>
+          <article class="pj-panel">
+            <div><h3 class="pj-ttl long"><span>The Booker Hotels</span></h3>
+              <dl class="pj-facts pj-fade"><div><dt>Plateforme</dt><dd>Site web</dd></div><div><dt>Domaine</dt><dd>Réservation d'hôtels</dd></div></dl></div>
+            <div class="pj-side pj-fade"><p>Trouver et réserver un hôtel ou une chambre en quelques clics, depuis le web. Le projet existe aussi en version application mobile.</p>
+              <a class="btn btn-stage" href="projet.html?p=the-booker-hotels">Voir l'étude de cas <span class="arr"><svg><use href="#arrow-ur"/></svg></span></a></div>
+          </article>
+          <div class="pj-panel">
+            <p class="pj-ttl"><span id="pjEnd">12 projets</span></p>
+            <div class="pj-side pj-fade"><p id="pjEndSub">Mobiles et web. Choisissez un écran pour ouvrir son étude de cas.</p>
+              <a class="btn btn-dark" href="projets.html">Voir tous les projets <span class="arr"><svg><use href="#arrow"/></svg></span></a></div>
+          </div>
+        </div>
+        <nav class="pj-tabs" aria-label="Projets mis en avant"><button type="button">MuridPro<i></i></button><button type="button">Domtrust<i></i></button><button type="button">SenDon<i></i></button><button type="button">The Booker Hotels<i></i></button></nav>
+      </div>
+    </div>
+  </section>
 
   <!-- ═════════ SERVICES ═════════ -->
   <div class="wrap">
@@ -1019,37 +1019,6 @@ footer a:hover{color:var(--ink)}
   }
   addEventListener('scroll', onScrub, { passive: true }); onScrub();
 
-  /* ───────── projets ───────── */
-  const CASES = [
-    { name: 'MuridPro', slug: 'muridpro', cat: 'App mobile · Accompagnement spirituel', img: 'assets/img/muridpro.jpg', ar: '1600/800',
-      text: "Une application qui accompagne chaque utilisateur dans son cheminement spirituel, au quotidien : xassidas, Coran, duas, tasbih et Qibla au même endroit.",
-      chips: ['App mobile', 'Recherche', 'UI design', 'Prototype'], bg: '#e8efe9', fg: '#0f2418', halo: '#2f7a52', shadow: 'rgba(20,80,50,.5)' },
-    { name: 'Domtrust', slug: 'domtrust', cat: 'App mobile · Aide ménagère', img: 'assets/img/domtrust.webp', ar: '3000/2250',
-      text: "Aider les foyers sénégalais à trouver facilement une aide ménagère de confiance, grâce à un système de matching selon le besoin.",
-      chips: ['App mobile', 'Projet en cours', 'Matching', 'Prototype'], bg: '#edf0f6', fg: '#111a2e', halo: '#3b5fa8', shadow: 'rgba(30,50,110,.45)' },
-    { name: 'SenDon', slug: 'sendon', cat: 'App mobile · Don de sang (CNTS)', img: 'assets/img/sendon.jpg', ar: '1800/1200',
-      text: "Donner son sang plus facilement, et être récompensé pour son engagement : campagnes de collecte, réservation de créneau et groupe sanguin.",
-      chips: ['App mobile', 'Recherche', 'UI design', 'Prototype'], bg: '#fbeeee', fg: '#2a1111', halo: '#d23a3a', shadow: 'rgba(160,30,30,.4)' },
-    { name: 'The Booker Hotels', slug: 'the-booker-hotels', cat: 'Plateforme web · Réservation', img: 'assets/img/proto/the-booker-hotels.jpg', ar: '1312/824',
-      text: "Trouver et réserver un hôtel ou une chambre en quelques clics, depuis le web. Le projet existe aussi en version application mobile.",
-      chips: ['Web', 'UI design', 'Responsive', 'Prototype'], bg: '#f6efe3', fg: '#2a1d0c', halo: '#e0a030', shadow: 'rgba(140,90,10,.45)' },
-  ];
-  $('#cases').innerHTML = CASES.map((c, i) => `
-    <section class="case" style="--bg:${c.bg};--fg:${c.fg};--halo:radial-gradient(circle,${c.halo},transparent 70%);--shadow:${c.shadow}">
-      <div class="stick">
-        <div class="copyc">
-          <div class="num">${String(i + 1).padStart(2, '0')} / ${String(CASES.length).padStart(2, '0')}</div>
-          <h3>${c.name}</h3>
-          <div class="cat">${c.cat}</div>
-          <p>${c.text}</p>
-          <div class="chips">${c.chips.map(t => `<span>${t}</span>`).join('')}</div>
-          <a class="btn btn-line" href="projet.html?p=${c.slug}">Voir l'étude de cas <span class="arr"><svg><use href="#arrow-ur"/></svg></span></a>
-        </div>
-        <div class="media" style="--ar:${c.ar}"><div class="halo"></div><div class="vcard"><img src="${c.img}" alt="Aperçu du projet ${c.name}" loading="lazy"></div></div>
-      </div>
-      <div class="progress"><i></i></div>
-    </section>`).join('');
-
   /* ───────── services ───────── */
   const SVC = [
     ['ph:cursor-click-fill', 'UI/UX Design', 'Interfaces intuitives et parcours fluides, pensés à partir des besoins réels de vos utilisateurs.', '#ffe27a', '#ffb31a'],
@@ -1130,7 +1099,7 @@ footer a:hover{color:var(--ink)}
     pct.textContent = Math.round(d * 100) + '%';
   };
 
-  const pinned = [...$$('.ch'), ...$$('.case')];
+  const pinned = $$('.ch');
   const rail = $('#rail'), steps = $$('[data-step]');
   rail.innerHTML = steps.map(s => `<a href="#${s.id}"><span>${s.dataset.name}</span>${s.dataset.step}<i></i></a>`).join('');
   const railLinks = $$('a', rail);
@@ -1140,7 +1109,6 @@ footer a:hover{color:var(--ink)}
       const r = s.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 2) return;
       const p = clamp01(-r.top / (r.height - vh));
       s.style.setProperty('--p', p.toFixed(4));
-      if (s.classList.contains('case')) s.style.setProperty('--e', clamp01(1 - r.top / vh).toFixed(4));
       if (s._upd) s._upd(p);
     });
     let on = -1;
@@ -1154,6 +1122,8 @@ footer a:hover{color:var(--ink)}
   story();
 })();
 </script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/board.js"></script>
 <script src="assets/js/dock.js"></script>
 </body>
 </html>

@@ -18,8 +18,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script>
+<link rel="expect" href="#pret" blocking="render">
 <link rel="stylesheet" href="assets/css/base.css">
 <style>
+/* arrivée depuis la liste : le visuel cliqué devient la couverture */
+@view-transition{navigation:auto}
+.top{view-transition-name:entete}
+.cover .frame{view-transition-name:visuel}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+::view-transition-old(visuel),::view-transition-new(visuel){height:100%;width:100%;object-fit:cover;overflow:clip}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 .ph .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .ph .tags span{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid var(--line);font-size:13px;font-weight:500}
 .ph .tags .st{background:var(--y);border-color:transparent}
@@ -188,5 +196,6 @@
   }
 </script>
 <script src="assets/js/dock.js"></script>
+<i id="pret" hidden></i>
 </body>
 </html>

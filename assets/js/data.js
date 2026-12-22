@@ -388,5 +388,7 @@ PROJECTS.forEach(p => {
   p.shot = p.img || `assets/img/proto/${p.slug}.jpg`;
   p.ar = RATIO[p.slug] || '656/412';
 });
+// couleur de scène de chaque projet, reprise de son interface
+const COLORS = {"muridpro":"#0d2b1d","domtrust":"#e8e8e8","sendon":"#eceae4","the-booker-hotels":"#f58220","the-bookers-app":"#0d2b1d","sunu-events":"#ffc61a","smart-park":"#54c47f","onn":"#2f3fa8","batinov":"#3f7fb8","diass-industries":"#e0592a","cpps":"#0f5a3a","landing-page-nt":"#6a5be0"};
 const LISTED = PROJECTS.filter(p => !p.hidden);
 const projectUrl = p => `projet.html?p=${p.slug}${p.hidden ? `&k=${p.key}` : ""}`;

@@ -28,28 +28,58 @@
 .tabs button small{margin-left:6px;font-size:12px;opacity:.6;font-variant-numeric:tabular-nums}
 .tabs .pill{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;background:var(--ink);transition:transform .6s var(--ease),width .6s var(--ease)}
 .bar .count{font-size:14px;color:var(--muted)}
-/* mosaïque : colonnes réparties selon le format réel des images */
-.grid{display:flex;gap:clamp(12px,1.4vw,20px);align-items:flex-start;margin-top:34px}
-.col{flex:1;display:flex;flex-direction:column;gap:clamp(26px,3vw,44px);min-width:0}
-.pc{display:block;position:relative}
-.pc .frame{transition:transform .8s var(--ease),box-shadow .8s var(--ease)}
-.pc:hover .frame{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 60px 90px -50px rgba(120,80,0,.5),0 0 0 1px rgba(0,0,0,.05)}
-.pc .meta{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-top:16px;padding:0 4px}
-.pc h3{font-size:clamp(20px,1.7vw,26px);letter-spacing:-.03em;font-weight:600}
-.pc .meta small{display:block;margin-top:4px;color:var(--muted);font-size:14px}
-.pc .go{flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:var(--soft);display:grid;place-items:center;transition:background .4s,color .4s,transform .6s var(--ease)}
-.pc .go svg{width:15px;height:15px}
-.pc:hover .go{background:var(--ink);color:var(--y);transform:rotate(-45deg)}
-.pc .badge{position:absolute;left:clamp(14px,1.4vw,20px);top:clamp(14px,1.4vw,20px);z-index:2;display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:600;
-  background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 4px 14px -6px rgba(0,0,0,.25)}
-.pc .badge iconify-icon{font-size:14px}
-.pc.enter{animation:enter .8s var(--ease) both;animation-delay:var(--d,0s)}
-@keyframes enter{from{opacity:0;transform:translateY(40px)}}
-/* pastille qui suit la souris */
-.peek{position:fixed;left:0;top:0;z-index:40;pointer-events:none;height:46px;padding:0 18px;border-radius:999px;background:var(--y);color:var(--ink);font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;
-  transform:translate(-50%,-50%) scale(0);transition:transform .45s var(--ease);white-space:nowrap}
-.peek.on{transform:translate(-50%,-50%) scale(1)}
-.peek svg{width:14px;height:14px}
+/* rangées alignées : 2 grands projets, puis 3 par 3 (réparties dans rows()) */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(44px,4.6vw,72px) clamp(14px,1.6vw,24px);margin-top:38px}
+.pc{--h:clamp(300px,37vw,580px);--cta:68px;grid-column:span var(--w,6);display:block;position:relative;border-radius:var(--radius);outline:0}
+.pc.s3{--h:clamp(250px,26vw,400px);--cta:60px}
+.box{position:relative}
+.stage{position:relative;height:var(--h);border-radius:var(--radius);overflow:hidden;background:var(--bg,var(--soft));isolation:isolate}
+/* écran posé sur la couleur du projet ; les maquettes déjà mises en scène remplissent tout */
+.shot{position:absolute;left:9%;right:9%;top:13%;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.5);transition:transform .9s var(--ease)}
+.shot img,.full img{display:block;width:100%;height:auto}
+.phone .shot{left:50%;right:auto;width:min(46%,270px);margin-left:calc(min(46%,270px) / -2);border-radius:30px;border:7px solid #0b0b0c;background:#0b0b0c}
+.phone .shot img{border-radius:22px}
+.full{position:absolute;inset:0;transition:transform 1.1s var(--ease)}
+.full img{height:100%;object-fit:cover}
+[data-slug="sendon"] .full img{mix-blend-mode:multiply} /* image sur fond blanc */
+/* encoche : le rond fléché a sa place réservée dans le coin */
+.notch{position:absolute;right:-1px;bottom:-1px;z-index:2;width:calc(var(--cta) + 13px);height:calc(var(--cta) + 13px);background:var(--paper);border-top-left-radius:calc(var(--cta) / 2 + 12px)}
+.notch::before,.notch::after{content:"";position:absolute;width:22px;height:22px;background:radial-gradient(circle at 0 0,transparent 21.5px,var(--paper) 22px)}
+.notch::before{right:0;bottom:calc(100% - .5px)}
+.notch::after{right:calc(100% - .5px);bottom:0}
+.cta-go{position:absolute;right:0;bottom:0;z-index:3;width:var(--cta);height:var(--cta);border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--ink);color:#fff;transition:background .35s var(--ease),color .35s var(--ease),transform .6s var(--ease)}
+.cta-go svg{width:24px;height:24px}
+.pc .meta{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-top:18px}
+.pc h2{font-size:clamp(24px,2.3vw,36px);letter-spacing:-.04em;line-height:1.1;font-weight:600}
+.pc.s3 h2{font-size:clamp(22px,1.8vw,28px)}
+.pc .meta p{margin-top:6px;color:var(--ink-2);font-size:16px;line-height:1.4}
+.pc .kind{flex:0 0 auto;font-size:14px;color:var(--muted);text-align:right}
+/* survol, clavier, ou carte au centre de l'écran sur téléphone */
+@media (hover:hover){
+  .pc:hover .cta-go{background:var(--y);color:var(--ink);transform:scale(1.1)}
+  .pc:hover .cta-go svg{animation:arr .65s var(--ease)}
+  .pc:hover .shot{transform:translateY(-5%)}
+  .pc:hover .full{transform:scale(1.04)}
+}
+.pc:focus-visible .cta-go,.pc.near .cta-go{background:var(--y);color:var(--ink);transform:scale(1.1)}
+.pc:focus-visible .stage{outline:3px solid var(--ink);outline-offset:4px}
+.pc:active .cta-go{transform:scale(.94);transition-duration:.15s}
+/* arrivée : la scène s'ouvre, l'écran monte, le rond se pose */
+.pc.wait .stage{clip-path:inset(18% 6% 0 6% round var(--radius));opacity:0}
+.pc.wait .shot{transform:translateY(34%)}
+.pc.wait .full{transform:scale(1.14)}
+.pc.wait .cta-go{transform:scale(0)}
+.pc.wait .meta{opacity:0;transform:translateY(16px)}
+.pc .stage{clip-path:inset(0 0 0 0 round var(--radius));transition:clip-path 1.1s var(--ease) var(--d,0s),opacity .5s var(--d,0s)}
+.pc .meta{transition:opacity .7s var(--ease) calc(var(--d,0s) + .2s),transform .9s var(--ease) calc(var(--d,0s) + .2s)}
+/* passage vers la page détail : le visuel devient la couverture */
+@view-transition{navigation:auto}
+.top{view-transition-name:entete}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+::view-transition-old(visuel),::view-transition-new(visuel){height:100%;width:100%;object-fit:cover;overflow:clip}
+@media (max-width:1000px){.pc,.pc.s3{--w:6!important;--h:clamp(230px,44vw,420px);--cta:60px}.pc .kind{display:none}}
+@media (max-width:640px){.grid{row-gap:40px}.pc,.pc.s3{--w:12!important;--h:76vw;--cta:62px}.pc h2,.pc.s3 h2{font-size:27px}.phone .shot{width:50%;margin-left:-25%}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 <link rel="stylesheet" href="assets/css/dock.css">
 </head>
@@ -66,68 +96,88 @@
   <div class="wrap">
     <section class="sec" style="padding-top:clamp(60px,8vw,100px)">
       <div class="bar rv">
-        <div class="tabs" id="tabs" role="tablist">
+        <div class="tabs" id="tabs" role="group" aria-label="Filtrer les projets">
           <span class="pill" id="pill"></span>
-          <button class="on" data-f="all" role="tab" aria-selected="true">Tous<small></small></button>
-          <button data-f="Mobile" role="tab" aria-selected="false">Mobile<small></small></button>
-          <button data-f="Web" role="tab" aria-selected="false">Web<small></small></button>
+          <button class="on" data-f="all" aria-pressed="true">Tous<small></small></button>
+          <button data-f="Mobile" aria-pressed="false">Mobile<small></small></button>
+          <button data-f="Web" aria-pressed="false">Web<small></small></button>
         </div>
-        <span class="count" id="count"></span>
+        <span class="count" id="count" aria-live="polite"></span>
       </div>
       <div class="grid" id="grid"></div>
     </section>
   </div>
 </main>
-<div class="peek" id="peek" aria-hidden="true">Voir l'étude de cas <svg><use href="#arrow-ur"/></svg></div>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/base.js"></script>
 <script>
   const grid = $('#grid'), tabs = $$('#tabs button'), pill = $('#pill');
-  const card = (p, i) => `
-    <a class="pc enter" href="${projectUrl(p)}" style="--d:${(i % 6) * .06}s">
-      <span class="badge"><iconify-icon icon="${p.type === 'Mobile' ? 'ph:device-mobile' : 'ph:monitor'}"></iconify-icon>${p.type}</span>
-      <div class="frame" style="--ar:${p.ar}"><img src="${p.shot}" alt="Aperçu du projet ${p.name}" loading="lazy"></div>
-      <div class="meta"><div><h3>${p.name}</h3><small>${p.desc}</small></div><span class="go"><svg><use href="#arrow"/></svg></span></div>
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FULL = ['muridpro', 'domtrust', 'sendon']; // images déjà mises en scène
+  const card = (p, w, k) => {
+    const [a, b] = p.ar.split('/').map(Number), full = FULL.includes(p.slug);
+    const kind = (p.type === 'Mobile' ? 'Application mobile' : 'Site web') + (p.case && p.case.status ? ', en cours' : '');
+    return `<a class="pc${w === 4 ? ' s3' : ''}${a < b ? ' phone' : ''}" href="${projectUrl(p)}" data-slug="${p.slug}" style="--w:${w};--bg:${COLORS[p.slug] || '#f4f3ef'};--d:${k * .09}s">
+      <div class="box"><div class="stage"><div class="${full ? 'full' : 'shot'}"><img src="${p.shot}" width="${a}" height="${b}" alt="Aperçu du projet ${p.name}" loading="lazy"></div></div><span class="notch"></span><span class="cta-go" aria-hidden="true"><svg><use href="#arrow"/></svg></span></div>
+      <div class="meta"><div><h2>${p.name}</h2><p>${p.desc}</p></div><span class="kind">${kind}</span></div>
     </a>`;
-  let filter = 'all', lastCols = 0;
-  // chaque carte va dans la colonne la moins haute : les images gardent leur format
-  function render(animate = true) {
-    const list = LISTED.filter(p => filter === 'all' || p.type === filter);
-    const n = innerWidth < 640 ? 1 : innerWidth < 1100 ? 2 : 3;
-    lastCols = n;
-    const cols = Array.from({ length: n }, () => ({ h: 0, html: '' }));
-    list.forEach((p, i) => {
-      const [w, h] = p.ar.split('/').map(Number), c = cols.reduce((a, b) => (b.h < a.h ? b : a));
-      c.html += card(p, i); c.h += h / w + .35;
-    });
-    grid.innerHTML = cols.map(c => `<div class="col">${c.html}</div>`).join('');
-    if (!animate) $$('.pc', grid).forEach(c => c.classList.remove('enter'));
-    $('#count').textContent = `${list.length} projet${list.length > 1 ? 's' : ''}`;
-    bindPeek();
+  };
+  // rangées de 2 jusqu'à ce que le reste se divise par 3 : la grille finit toujours pleine
+  function rows(n) {
+    const out = []; let left = n, r = 0;
+    while (left > 0) {
+      if (left === 1) { out.push([12]); left = 0; }
+      else if (r && left % 3 === 0) { out.push([4, 4, 4]); left -= 3; }
+      else { out.push(r % 2 ? [5, 7] : [7, 5]); left -= 2; r++; }
+    }
+    return out;
   }
+  // retour depuis une étude de cas : même filtre, cartes déjà en place
+  const nav = performance.getEntriesByType('navigation')[0], back = !!nav && nav.type === 'back_forward';
+  let filter = (back && history.state && history.state.filter) || 'all';
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('wait'); io.unobserve(e.target); } }), { threshold: .12 });
+  // téléphone : le rond s'allume sur la carte qu'on regarde
+  const near = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('near', e.isIntersecting)), { rootMargin: '-38% 0px -38% 0px' });
+  const touch = matchMedia('(hover: none)').matches;
+  function render(first) {
+    const list = LISTED.filter(p => filter === 'all' || p.type === filter);
+    let i = 0;
+    grid.innerHTML = rows(list.length).map(r => r.map((w, k) => card(list[i++], w, k)).join('')).join('');
+    $('#count').textContent = `${list.length} projet${list.length > 1 ? 's' : ''}`;
+    $$('.pc', grid).forEach(c => { if (first && !calm) { c.classList.add('wait'); io.observe(c); } if (touch) near.observe(c); });
+  }
+  const name = on => $$('.pc', grid).forEach(c => { c.style.viewTransitionName = on ? 'p-' + c.dataset.slug : ''; });
   tabs.forEach(b => {
     const f = b.dataset.f;
     b.querySelector('small').textContent = LISTED.filter(p => f === 'all' || p.type === f).length;
     b.addEventListener('click', () => {
-      filter = f;
-      tabs.forEach(t => { t.classList.toggle('on', t === b); t.setAttribute('aria-selected', String(t === b)); });
-      movePill(); render();
+      if (f === filter) return;
+      filter = f; history.replaceState({ filter }, '');
+      markTab(); movePill();
+      // les cartes glissent vers leur nouvelle place quand le navigateur sait le faire
+      if (calm || !document.startViewTransition) return render(false);
+      name(true);
+      const vt = document.startViewTransition(() => { render(false); name(true); });
+      vt.ready.catch(() => {}); vt.finished.finally(() => name(false)).catch(() => {});
     });
   });
+  function markTab() { tabs.forEach(t => { const on = t.dataset.f === filter; t.classList.toggle('on', on); t.setAttribute('aria-pressed', String(on)); }); }
   function movePill() { const b = $('#tabs button.on'); pill.style.width = b.offsetWidth + 'px'; pill.style.transform = `translateX(${b.offsetLeft}px)`; }
-  addEventListener('resize', () => { movePill(); const n = innerWidth < 640 ? 1 : innerWidth < 1100 ? 2 : 3; if (n !== lastCols) render(false); });
-  movePill(); render();
+  addEventListener('resize', movePill);
+  markTab(); movePill(); render(!back);
+  document.fonts && document.fonts.ready.then(movePill);
 
-  // pastille « Voir l'étude de cas » qui suit la souris
-  const peek = $('#peek');
-  function bindPeek() {
-    if (!matchMedia('(pointer: fine)').matches) return;
-    $$('.pc .frame', grid).forEach(f => {
-      f.addEventListener('pointerenter', () => peek.classList.add('on'));
-      f.addEventListener('pointerleave', () => peek.classList.remove('on'));
-    });
-  }
-  addEventListener('pointermove', e => { peek.style.left = e.clientX + 'px'; peek.style.top = e.clientY + 'px'; }, { passive: true });
+  // clic : le visuel choisi grandit jusqu'à la page détail (et revient au retour)
+  const mark = slug => $$('.pc', grid).forEach(c => { $('.stage', c).style.viewTransitionName = c.dataset.slug === slug ? 'visuel' : ''; });
+  grid.addEventListener('click', e => { const c = e.target.closest('.pc'); if (c && !e.metaKey && !e.ctrlKey && !e.shiftKey) mark(c.dataset.slug); });
+  addEventListener('pagereveal', e => {
+    if (!e.viewTransition) return mark(null);
+    e.viewTransition.ready.catch(() => {});
+    const from = window.navigation && navigation.activation && navigation.activation.from;
+    const slug = from && new URL(from.url).searchParams.get('p');
+    if (slug) { const c = $(`.pc[data-slug="${CSS.escape(slug)}"]`, grid); if (c) c.classList.remove('wait'); mark(slug); }
+    e.viewTransition.finished.finally(() => mark(null)).catch(() => {});
+  });
 </script>
 <script src="assets/js/dock.js"></script>
 </body>
