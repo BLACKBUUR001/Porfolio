@@ -6,9 +6,6 @@ const PROJECTS = [
     url: "https://www.figma.com/proto/R1UovdnSla519lwIdwfO3e/Murid-pro-V4?node-id=1782-10949&viewport=639%2C300%2C0.12&t=2VgUJ8ey9BNZoPcZ-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=1782%3A10949&page-id=0%3A1" },
   { name: "Domtrust", type: "Mobile", desc: "Aide ménagère", img: "assets/img/domtrust.webp",
     url: "https://www.figma.com/proto/zTXUbU0cSBhNrevVGUsg6M/Maquette-UI?node-id=186-4307&viewport=750%2C487%2C0.43&t=M7ssMc5fImnTqHtf-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=76%3A3&page-id=8%3A4486" },
-  // hidden : absent des listes, visible seulement via projet.html?p=gouvnum&k=<key>
-  { name: "Gouvnum", type: "Web", desc: "Plateforme gouvernementale", wide: true, tone: Y, ac: K, hidden: true, key: "rJ3rP3Xm",
-    url: "https://www.figma.com/proto/nFFNc3kwgvcmswoyT9gffY/GouvNum?node-id=132-2198&viewport=-260%2C-722%2C0.16&t=kgAGWjvBHDKI8oop-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=132%3A2198&page-id=0%3A1&show-proto-sidebar=1" },
   { name: "SenDon", type: "Mobile", desc: "Don de sang · CNTS", img: "assets/img/sendon.jpg",
     url: "https://www.figma.com/proto/yjgTqAqKJzrRcJX3rggype/SenDon?node-id=202-2230&viewport=138%2C438%2C0.09&t=nFpfcZ7NGf7VqjEJ-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=201%3A1239&show-proto-sidebar=1&page-id=0%3A1" },
   { name: "The Booker Hotels", type: "Web", desc: "Réservation d'hôtels", wide: true, tone: D1, ac: Y,
@@ -100,37 +97,6 @@ const CASES = {
       "Messagerie intégrée",
     ],
     audience: ["Foyers et familles", "Actifs avec peu de temps", "Personnes âgées", "Agences de services à domicile"],
-  },
-
-  Gouvnum: {
-    tagline: "Centraliser et valider les projets numériques de l'État avant leur lancement.",
-    context: "Gouvnum est une plateforme gouvernementale du Sénégal. Le constat de départ : beaucoup de projets numériques publics se ressemblent, et certaines institutions les lancent sans vérification préalable. Avec Gouvnum, chaque institution soumet son projet digital, qui est examiné par différentes commissions avant d'être validé.",
-    problem: [
-      "De nombreux projets numériques publics se ressemblent et font doublon.",
-      "Des institutions lancent leurs projets sans vérification ni coordination.",
-      "Aucune vue d'ensemble ne recense les projets numériques de l'État.",
-      "Les décisions sur les projets ne suivent pas un circuit de validation clair.",
-    ],
-    solution: [
-      ["Soumission centralisée", "Chaque institution dépose son projet digital sur une seule plateforme, dans un format commun."],
-      ["Circuit de commissions", "Le projet passe devant les commissions concernées, avec un suivi de son avancement à chaque étape."],
-      ["Décision claire", "Le projet est validé, ou on oriente l'institution vers la fusion avec un projet existant."],
-      ["Vue d'ensemble", "Un référentiel des projets numériques de l'État pour repérer les doublons."],
-    ],
-    method: [
-      ["Comprendre le circuit", "Cartographier le parcours d'un projet, de la soumission par l'institution à la décision finale."],
-      ["Définir les rôles", "Distinguer l'expérience des institutions qui soumettent et celle des commissions qui examinent."],
-      ["Concevoir les écrans", "Formulaire de soumission guidé, tableau de suivi des statuts, espace d'examen pour les commissions."],
-      ["Prototyper", "Relier les parcours clés dans un prototype Figma interactif."],
-    ],
-    features: [
-      "Soumission guidée d'un projet digital",
-      "Suivi du statut à chaque étape d'examen",
-      "Espace d'examen pour les commissions",
-      "Décision : validation ou fusion avec un projet existant",
-      "Référentiel des projets numériques de l'État",
-    ],
-    audience: ["Institutions publiques", "Commissions d'examen", "Pilotage du numérique de l'État"],
   },
 
   SenDon: {
