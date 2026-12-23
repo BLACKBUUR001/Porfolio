@@ -1,0 +1,82 @@
+/* ═════════ Process : une section par étape ═════════
+   Les scènes 2D sont dessinées dans assets/js/process.js. Sans animations : .flat (textes simples). */
+.mp{margin-top:-76px;color:var(--ink)}
+.ps{--sky:#f4f3ef;position:relative;background:var(--sky);color:var(--ink)}
+/* chaque section est une feuille qui vient se poser sur la précédente */
+.ps+.ps{margin-top:-40px;border-radius:40px 40px 0 0}
+.ps-stick{position:relative;height:100vh;height:100svh;overflow:hidden;border-radius:inherit}
+.ps-step{height:250vh;scroll-margin-top:-122vh}
+.ps-step .ps-stick{position:sticky;top:0}
+#etape-1{--sky:#fff6d9}#etape-2{--sky:#e7edfb}#etape-3{--sky:#eff0f2}#etape-4{--sky:#eee9fc}
+#etape-5{--sky:#0e0e10;--ink:#fff;--ink-2:#c9c9d1}
+.ps-end{--sky:#ffc61a}
+.ps-hero{padding-bottom:40px}
+.ps canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+.mp-panels{position:absolute;z-index:2;left:var(--gutter);top:76px;bottom:32px;width:min(35vw,520px);display:grid;align-items:center;pointer-events:none}
+.ps-hero .mp-panels{bottom:96px}
+.ps-r .mp-panels{left:auto;right:var(--gutter)}
+.mp-panel{pointer-events:auto}
+.mp-panel>*{opacity:0;transform:translateY(30px)}
+.mp-panel.on>*{opacity:1;transform:none;transition:opacity .9s var(--ease) calc(.05s + var(--i,0)*.08s),transform 1.2s var(--ease) calc(.05s + var(--i,0)*.08s)}
+.mp .crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+.mp .crumb svg{width:10px;height:10px;opacity:.6}
+.mp h1{margin-top:20px;font-size:clamp(44px,6vw,96px);letter-spacing:-.055em;line-height:.95;font-weight:600}
+.mp h2{font-size:clamp(44px,5.4vw,86px);letter-spacing:-.055em;line-height:1;font-weight:600}
+.mp .lead{margin-top:22px;max-width:40ch}
+.mp-n{display:grid;place-items:center;width:52px;height:52px;margin-bottom:18px;border-radius:50%;background:#141416;color:var(--y);font-size:22px;font-weight:700}
+.mp-out{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:4px;justify-items:start}
+.mp-out li{display:flex;align-items:center;gap:14px;padding:5px 18px 5px 5px;border-radius:999px;font-size:16px;font-weight:500;transition:background .3s}
+.mp-out iconify-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08);font-size:21px}
+.mp-out iconify-icon{color:#141416}
+@media (hover:hover){.mp-out li:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}}
+#etape-5 .mp-n{background:var(--y);color:#141416}
+.mp .btn{margin-top:28px}
+
+/* le repère : un gribouillis qui se redresse d'étape en étape */
+.mp-nav{position:absolute;z-index:3;left:var(--gutter);right:var(--gutter);bottom:22px;display:grid;grid-template-columns:repeat(5,1fr);padding-top:13px}
+.mp-nav svg{position:absolute;left:0;top:0;width:100%;height:48px;overflow:visible;pointer-events:none}
+.mp-nav path{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.mp-nav path:first-child{opacity:.14}
+.mp-nav path:last-child{stroke-dasharray:1;animation:trace 2.6s var(--ease) .5s both}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.mp-nav a{position:relative;z-index:1;display:grid;justify-items:start;gap:15px;font-size:14px;font-weight:500;min-height:48px}
+.mp-nav i{width:22px;height:22px;border-radius:50%;background:var(--sky);border:3px solid var(--ink);transition:background .3s,transform .5s var(--ease)}
+@media (hover:hover){.mp-nav a:hover i{background:var(--y);transform:scale(1.25)}}
+.mp-nav a:focus-visible,.mp .btn:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:12px}
+
+@media (max-height:760px) and (min-width:901px){.mp-out{margin-top:16px}.mp-out iconify-icon{width:36px;height:36px}.mp-n{width:42px;height:42px;margin-bottom:10px}.mp h2{font-size:clamp(40px,4.6vw,64px)}}
+@media (max-width:900px){
+  .mp-panels,.ps-r .mp-panels{left:var(--gutter);right:var(--gutter);top:auto;bottom:112px;width:auto;align-items:end}
+  .ps-hero .mp-panels{bottom:168px}
+  .ps+.ps{margin-top:-28px;border-radius:28px 28px 0 0}
+  .mp h1{font-size:clamp(44px,12.5vw,84px);margin-top:12px}
+  .mp h2{font-size:clamp(42px,11vw,72px)}
+  .mp-head{display:flex;align-items:center;gap:14px}
+  .mp-n{width:42px;height:42px;margin:0;font-size:19px}
+  .mp .lead{margin-top:10px;font-size:16px;line-height:1.45;max-width:52ch}
+  .mp-out{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 16px}
+  .mp-out li{padding:0;gap:7px;font-size:14px}
+  .mp-out iconify-icon{width:auto;height:auto;background:none;box-shadow:none;color:inherit;font-size:18px}
+  .mp .btn{margin-top:16px}
+  .ps-step{height:220vh;scroll-margin-top:-96vh}
+  .mp-nav{bottom:100px;left:calc(var(--gutter) + 4px)}
+  .mp-nav a{font-size:0;gap:0;min-height:36px;align-content:start}
+}
+@media (max-width:900px) and (max-height:700px){.mp-panels,.ps-r .mp-panels{bottom:108px}.ps-hero .mp-panels{bottom:150px}.mp-nav{bottom:98px}.mp h2{font-size:38px}.mp h1{font-size:42px}.mp .lead{font-size:15px}}
+
+/* sans animations : les mêmes sections, à lire */
+.mp.flat .ps-step{height:auto;scroll-margin-top:0}
+.mp.flat .ps-stick{position:static;height:auto}
+.mp.flat canvas,.mp.flat .mp-nav{display:none}
+.mp.flat .mp-panels{position:static;width:auto;padding:90px var(--gutter) 110px}
+.mp.flat .ps-hero .mp-panels{padding-top:160px}
+.mp.flat .mp-panel>*{opacity:1;transform:none}
+/* le curseur du designer, commun à toutes les sections */
+.mp-cur{position:fixed;left:0;top:0;z-index:4;width:0;height:0;pointer-events:none;opacity:0;will-change:transform;transform-origin:0 0;--s:1.35}
+.mp-cur svg{position:absolute;left:calc(-1.5px*var(--s));top:calc(-1.5px*var(--s));width:calc(20px*var(--s));height:calc(20px*var(--s));filter:drop-shadow(0 2px 3px rgba(0,0,0,.18))}
+.mp-cur path{fill:#141416;stroke:#fff;stroke-width:2;stroke-linejoin:round}
+.mp-cur b{position:absolute;left:calc(13px*var(--s));top:calc(19px*var(--s));padding:.38em .7em;border-radius:.6em;background:var(--y);color:#141416;font-size:calc(12.5px*var(--s));font-weight:600;line-height:1.15;white-space:nowrap;box-shadow:0 0 0 2px #fff;transition:background .4s}
+.mp-cur.w b{background:#fff}
+@media (max-width:900px){.mp-cur{--s:.95}}
+.mp h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}

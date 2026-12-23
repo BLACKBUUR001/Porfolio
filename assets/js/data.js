@@ -383,10 +383,12 @@ const CASES = {
 
 const slugify = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 PROJECTS.forEach(p => { p.slug = slugify(p.name); p.case = CASES[p.name] || null; });
-const RATIO = {"muridpro":"1600/800","domtrust":"3000/2250","sendon":"1800/1200","the-booker-hotels":"1312/824","diass-industries":"1312/824","cpps":"692/432","the-bookers-app":"586/1358"};
+// mises en scène : /mock/slug.webp (large) et slug-sq.webp (presque carré, cartes et téléphone)
+const RATIO = {"muridpro":"1600/800","domtrust":"3000/2250","sendon":"1800/1200"};
 PROJECTS.forEach(p => {
-  p.shot = p.img || `/assets/img/proto/${p.slug}.jpg`;
-  p.ar = RATIO[p.slug] || '656/412';
+  p.shot = p.img || `/assets/img/mock/${p.slug}.webp`;
+  p.sq = p.img || `/assets/img/mock/${p.slug}-sq.webp`;
+  p.ar = RATIO[p.slug] || '2400/1500';
 });
 // couleur de scène de chaque projet, reprise de son interface
 const COLORS = {"muridpro":"#0d2b1d","domtrust":"#e8e8e8","sendon":"#eceae4","the-booker-hotels":"#f58220","the-bookers-app":"#0d2b1d","sunu-events":"#ffc61a","smart-park":"#54c47f","onn":"#2f3fa8","batinov":"#3f7fb8","diass-industries":"#e0592a","cpps":"#0f5a3a","landing-page-nt":"#6a5be0"};

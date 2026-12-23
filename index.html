@@ -504,6 +504,13 @@ footer a:hover{color:var(--ink)}
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
   .hero.loading .stage{filter:none;opacity:1;transform:none}
 }
+/* écrans dessinés : sur téléphone ils rétrécissent, leurs arrondis aussi (même proportion que sur ordinateur) */
+@media (max-width:900px){
+  .craft .ph{border-radius:8px}
+  .craft .el{border-radius:calc(var(--r,5px)*.5)}
+  .ship .sx-phone{border-radius:15px;box-shadow:0 0 0 4px #1c1c20,0 40px 80px -30px rgba(0,0,0,.9)}
+  .ship .sx-phone .el{border-radius:calc(var(--r,4px)*.6)}
+}
 </style>
 <link rel="stylesheet" href="/assets/css/board.css">
 <link rel="stylesheet" href="/assets/css/dock.css">
@@ -745,13 +752,13 @@ footer a:hover{color:var(--ink)}
             <div class="pj-side pj-fade"><p>Trouver et réserver un hôtel ou une chambre en quelques clics, depuis le web. Le projet existe aussi en version application mobile.</p>
               <a class="btn btn-stage" href="/projets/the-booker-hotels">Voir l'étude de cas <span class="arr"><svg><use href="#arrow-ur"/></svg></span></a></div>
           </article>
-          <div class="pj-panel">
-            <p class="pj-ttl"><span id="pjEnd">12 projets</span></p>
-            <div class="pj-side pj-fade"><p id="pjEndSub">Mobiles et web. Choisissez un écran pour ouvrir son étude de cas.</p>
-              <a class="btn btn-dark" href="/projets">Voir tous les projets <span class="arr"><svg><use href="#arrow"/></svg></span></a></div>
-          </div>
         </div>
-        <nav class="pj-tabs" aria-label="Projets mis en avant"><button type="button">MuridPro<i></i></button><button type="button">Domtrust<i></i></button><button type="button">SenDon<i></i></button><button type="button">The Booker Hotels<i></i></button></nav>
+        <nav class="pj-nav" aria-label="Naviguer entre les projets">
+          <button type="button" class="pj-go" data-d="-1" aria-label="Projet précédent"><svg><use href="#arrow"/></svg></button>
+          <div class="pj-dots"></div>
+          <button type="button" class="pj-go" data-d="1" aria-label="Projet suivant"><svg><use href="#arrow"/></svg></button>
+          <a class="pj-all" href="/projets">Voir tous les projets</a>
+        </nav>
       </div>
     </div>
   </section>
@@ -847,7 +854,7 @@ footer a:hover{color:var(--ink)}
   const slides = [
     ['Projet · App mobile', 'MuridPro, accompagnement spirituel', 'muridpro', '/assets/img/muridpro.jpg', 'MuridPro'],
     ['Projet · App mobile', 'SenDon, don de sang pour la CNTS', 'sendon', '/assets/img/sendon.jpg', 'SenDon'],
-    ['Projet · Web', 'The Booker Hotels, réservation d\'hôtels', 'the-booker-hotels', '/assets/img/proto/the-booker-hotels.jpg', 'The Booker Hotels'],
+    ['Projet · Web', 'The Booker Hotels, réservation d\'hôtels', 'the-booker-hotels', '/assets/img/mock/the-booker-hotels.webp', 'The Booker Hotels'],
   ];
   slides.forEach(s => { const im = new Image(); im.src = s[3]; }); // préchargement
   let si = 0, timer;

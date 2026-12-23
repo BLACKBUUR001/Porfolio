@@ -35,11 +35,8 @@
 .pc.s3{--h:clamp(250px,26vw,400px);--cta:60px}
 .box{position:relative}
 .stage{position:relative;height:var(--h);border-radius:var(--radius);overflow:hidden;background:var(--bg,var(--soft));isolation:isolate}
-/* écran posé sur la couleur du projet ; les maquettes déjà mises en scène remplissent tout */
-.shot{position:absolute;left:9%;right:9%;top:13%;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.5);transition:transform .9s var(--ease)}
-.shot img,.full img{display:block;width:100%;height:auto}
-.phone .shot{left:50%;right:auto;width:min(46%,270px);margin-left:calc(min(46%,270px) / -2);border-radius:30px;border:7px solid #0b0b0c;background:#0b0b0c}
-.phone .shot img{border-radius:22px}
+/* la mise en scène remplit toute la carte */
+.full img{display:block;width:100%;height:auto}
 .full{position:absolute;inset:0;transition:transform 1.1s var(--ease)}
 .full img{height:100%;object-fit:cover}
 [data-slug="sendon"] .full img{mix-blend-mode:multiply} /* image sur fond blanc */
@@ -59,7 +56,6 @@
 @media (hover:hover){
   .pc:hover .cta-go{background:var(--y);color:var(--ink);transform:scale(1.1)}
   .pc:hover .cta-go svg{animation:arr .65s var(--ease)}
-  .pc:hover .shot{transform:translateY(-5%)}
   .pc:hover .full{transform:scale(1.04)}
 }
 .pc:focus-visible .cta-go,.pc.near .cta-go{background:var(--y);color:var(--ink);transform:scale(1.1)}
@@ -67,7 +63,6 @@
 .pc:active .cta-go{transform:scale(.94);transition-duration:.15s}
 /* arrivée : la scène s'ouvre, l'écran monte, le rond se pose */
 .pc.wait .stage{clip-path:inset(18% 6% 0 6% round var(--radius));opacity:0}
-.pc.wait .shot{transform:translateY(34%)}
 .pc.wait .full{transform:scale(1.14)}
 .pc.wait .cta-go{transform:scale(0)}
 .pc.wait .meta{opacity:0;transform:translateY(16px)}
@@ -79,7 +74,7 @@
 ::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
 ::view-transition-old(visuel),::view-transition-new(visuel){height:100%;width:100%;object-fit:cover;overflow:clip}
 @media (max-width:1000px){.pc,.pc.s3{--w:6!important;--h:clamp(230px,44vw,420px);--cta:60px}.pc .kind{display:none}}
-@media (max-width:640px){.grid{row-gap:40px}.pc,.pc.s3{--w:12!important;--h:76vw;--cta:62px}.pc h2,.pc.s3 h2{font-size:27px}.phone .shot{width:50%;margin-left:-25%}}
+@media (max-width:640px){.grid{row-gap:40px}.pc,.pc.s3{--w:12!important;--h:76vw;--cta:62px}.pc h2,.pc.s3 h2{font-size:27px}}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 <link rel="stylesheet" href="/assets/css/dock.css">
@@ -114,12 +109,11 @@
 <script>
   const grid = $('#grid'), tabs = $$('#tabs button'), pill = $('#pill');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const FULL = ['muridpro', 'domtrust', 'sendon']; // images déjà mises en scène
   const card = (p, w, k) => {
-    const [a, b] = p.ar.split('/').map(Number), full = FULL.includes(p.slug);
+    const big = w > 6;   // carte large : image large, sinon version presque carrée
     const kind = (p.type === 'Mobile' ? 'Application mobile' : 'Site web') + (p.case && p.case.status ? ', en cours' : '');
-    return `<a class="pc${w === 4 ? ' s3' : ''}${a < b ? ' phone' : ''}" href="${projectUrl(p)}" data-slug="${p.slug}" style="--w:${w};--bg:${COLORS[p.slug] || '#f4f3ef'};--d:${k * .09}s">
-      <div class="box"><div class="stage"><div class="${full ? 'full' : 'shot'}"><img src="${p.shot}" width="${a}" height="${b}" alt="Aperçu du projet ${p.name}" loading="lazy"></div></div><span class="notch"></span><span class="cta-go" aria-hidden="true"><svg><use href="#arrow"/></svg></span></div>
+    return `<a class="pc${w === 4 ? ' s3' : ''}" href="${projectUrl(p)}" data-slug="${p.slug}" style="--w:${w};--bg:${COLORS[p.slug] || '#f4f3ef'};--d:${k * .09}s">
+      <div class="box"><div class="stage"><picture class="full">${big ? `<source media="(min-width:1001px)" srcset="${p.shot}">` : ''}<img src="${p.sq}" alt="Aperçu du projet ${p.name}" loading="lazy"></picture></div><span class="notch"></span><span class="cta-go" aria-hidden="true"><svg><use href="#arrow"/></svg></span></div>
       <div class="meta"><div><h2>${p.name}</h2><p>${p.desc}</p></div><span class="kind">${kind}</span></div>
     </a>`;
   };
